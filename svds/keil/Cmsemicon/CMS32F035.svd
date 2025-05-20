@@ -1,0 +1,3657 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File naming: <part/series name>.svd -->
+<!--
+  Copyright (C) 2012-2014 ARM Limited. All rights reserved.
+
+  Purpose: System Viewer Description (SVD) Example (Schema Version 1.1)
+           This is a description of a none-existent and incomplete device
+		   for demonstration purposes only.
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions are met:
+   - Redistributions of source code must retain the above copyright
+     notice, this list of conditions and the following disclaimer.
+   - Redistributions in binary form must reproduce the above copyright
+     notice, this list of conditions and the following disclaimer in the
+     documentation and/or other materials provided with the distribution.
+   - Neither the name of ARM nor the names of its contributors may be used
+     to endorse or promote products derived from this software without
+     specific prior written permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+  ARE DISCLAIMED. IN NO EVENT SHALL COPYRIGHT HOLDERS AND CONTRIBUTORS BE
+  LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+  CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+  SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+  POSSIBILITY OF SUCH DAMAGE.
+ -->
+<device xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" schemaVersion="1.1" xs:noNamespaceSchemaLocation="CMSIS-SVD.xsd">
+  <vendor>CMS Ltd.</vendor>
+  <!-- device vendor name -->
+  <vendorID>ARM</vendorID>
+  <!-- device vendor short name -->
+  <name>CMS32F035</name>
+  <!-- name of part-->
+  <series>ARMCM0</series>
+  <!-- device series the device belongs to -->
+  <version>1.2</version>
+  <!-- version of this description, adding CMSIS-SVD 1.1 tags -->
+  <description>ARM 32-bit Cortex-M0 Microcontroller based device, CPU clock up to 64MHz, etc. </description>
+  <licenseText>
+    <!-- this license text will appear in header file. \n force line breaks -->
+    ARM Limited (ARM) is supplying this software for use with Cortex-M\n
+    processor based microcontroller, but can be equally used for other\n
+    suitable  processor architectures. This file can be freely distributed.\n
+    Modifications to this file shall be clearly marked.\n
+    \n
+    THIS SOFTWARE IS PROVIDED "AS IS".  NO WARRANTIES, WHETHER EXPRESS, IMPLIED\n
+    OR STATUTORY, INCLUDING, BUT NOT LIMITED TO, IMPLIED WARRANTIES OF\n
+    MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE APPLY TO THIS SOFTWARE.\n
+    ARM SHALL NOT, IN ANY CIRCUMSTANCES, BE LIABLE FOR SPECIAL, INCIDENTAL, OR\n
+    CONSEQUENTIAL DAMAGES, FOR ANY REASON WHATSOEVER.
+  </licenseText>
+  <cpu>
+    <!-- details about the cpu embedded in the device -->
+    <name>CM0</name>
+    <revision>r1p0</revision>
+    <endian>little</endian>
+    <mpuPresent>true</mpuPresent>
+    <fpuPresent>false</fpuPresent>
+    <nvicPrioBits>3</nvicPrioBits>
+    <vendorSystickConfig>false</vendorSystickConfig>
+  </cpu>
+  <addressUnitBits>8</addressUnitBits>
+  <!-- byte addressable memory -->
+  <width>32</width>
+  <!-- bus width is 32 bits -->
+  <!-- default settings implicitly inherited by subsequent sections -->
+  <size>32</size>
+  <!-- this is the default size (number of bits) of all peripherals
+                                                                       and register that do not define "size" themselves -->
+  <access>read-write</access>
+  <!-- default access permission for all subsequent registers -->
+  <resetValue>0x00000000</resetValue>
+  <!-- by default all bits of the registers are initialized to 0 on reset -->
+  <resetMask>0xFFFFFFFF</resetMask>
+  <!-- by default all 32Bits of the registers are used -->
+  <peripherals>
+    <!--SYSCON-->
+    <peripheral>
+      <name>SYSCON</name>
+      <version>1.0</version>
+      <description>SYSCON Decription</description>
+      <groupName>SYSCON</groupName>
+      <baseAddress>0x50000000</baseAddress>
+      <size>32</size>
+      <access>read-write</access>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0xFFF</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <interrupt>
+        <name>SYS_CHK</name>
+        <description>SYS_CHK IRQ</description>
+        <value>31</value>
+      </interrupt>
+      <registers>
+        <!--DID-->
+        <register>
+          <name>DID</name>
+          <description>DID Description</description>
+          <addressOffset>0x000</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--AHBCKDIV-->
+        <register>
+          <name>AHBCKDIV</name>
+          <description>AHBCKDIV Description</description>
+          <addressOffset>0x004</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--APBCKDIV-->
+        <register>
+          <name>APBCKDIV</name>
+          <description>APBCKDIV Description</description>
+          <addressOffset>0x008</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--APBCKEN-->
+        <register>
+          <name>APBCKEN</name>
+          <description>APBCKEN Description</description>
+          <addressOffset>0x00C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0xFFFFFFFF</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CLKODIV-->
+        <register>
+          <name>CLKODIV</name>
+          <description>CLKODIV Description</description>
+          <addressOffset>0x010</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--PCON-->
+        <register>
+          <name>PCON</name>
+          <description>PCON Description</description>
+          <addressOffset>0x014</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--RSTCON-->
+        <register>
+          <name>RSTCON</name>
+          <description>RSTCON Description</description>
+          <addressOffset>0x018</addressOffset>
+          <size>32</size>
+          <access>write-only</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--RSTSTAT-->
+        <register>
+          <name>RSTSTAT</name>
+          <description>RSTSTAT Description</description>
+          <addressOffset>0x01C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CLKCON-->
+        <register>
+          <name>CLKCON</name>
+          <description>CLKCON Description</description>
+          <addressOffset>0x020</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x2F</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CLKSEL-->
+        <register>
+          <name>CLKSEL</name>
+          <description>CLKSEL Description</description>
+          <addressOffset>0x024</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CLKSTAT-->
+        <register>
+          <name>CLKSTAT</name>
+          <description>CLKSTAT Description</description>
+          <addressOffset>0x028</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x1</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--APBCKSEL-->
+        <register>
+          <name>APBCKSEL</name>
+          <description>APBCKSEL Description</description>
+          <addressOffset>0x02C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOMUX-->
+        <register>
+          <name>IOMUX</name>
+          <description>IOMUX Description</description>
+          <addressOffset>0x030</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0xFF</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CIDL-->
+        <register>
+          <name>CIDL</name>
+          <description>CIDL Description</description>
+          <addressOffset>0x034</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CIDH-->
+        <register>
+          <name>CIDH</name>
+          <description>CIDH Description</description>
+          <addressOffset>0x038</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--LVDCON-->
+        <register>
+          <name>LVDCON</name>
+          <description>LVDCON Description</description>
+          <addressOffset>0x03C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x3200</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP00CFG-->
+        <register>
+          <name>IOP00CFG</name>
+          <description>IOP00CFG Description</description>
+          <addressOffset>0x040</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP01CFG-->
+        <register>
+          <name>IOP01CFG</name>
+          <description>IOP01CFG Description</description>
+          <addressOffset>0x044</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP02CFG-->
+        <register>
+          <name>IOP02CFG</name>
+          <description>IOP02CFG Description</description>
+          <addressOffset>0x048</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP03CFG-->
+        <register>
+          <name>IOP03CFG</name>
+          <description>IOP03CFG Description</description>
+          <addressOffset>0x04C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP04CFG-->
+        <register>
+          <name>IOP04CFG</name>
+          <description>IOP04CFG Description</description>
+          <addressOffset>0x050</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP05CFG-->
+        <register>
+          <name>IOP05CFG</name>
+          <description>IOP05CFG Description</description>
+          <addressOffset>0x054</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP06CFG-->
+        <register>
+          <name>IOP06CFG</name>
+          <description>IOP06CFG Description</description>
+          <addressOffset>0x058</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP07CFG-->
+        <register>
+          <name>IOP07CFG</name>
+          <description>IOP07CFG Description</description>
+          <addressOffset>0x05C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP10CFG-->
+        <register>
+          <name>IOP10CFG</name>
+          <description>IOP10CFG Description</description>
+          <addressOffset>0x060</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP11CFG-->
+        <register>
+          <name>IOP11CFG</name>
+          <description>IOP11CFG Description</description>
+          <addressOffset>0x064</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP12CFG-->
+        <register>
+          <name>IOP12CFG</name>
+          <description>IOP12CFG Description</description>
+          <addressOffset>0x068</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP13CFG-->
+        <register>
+          <name>IOP13CFG</name>
+          <description>IOP13CFG Description</description>
+          <addressOffset>0x06C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP14CFG-->
+        <register>
+          <name>IOP14CFG</name>
+          <description>IOP14CFG Description</description>
+          <addressOffset>0x070</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP15CFG-->
+        <register>
+          <name>IOP15CFG</name>
+          <description>IOP15CFG Description</description>
+          <addressOffset>0x074</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP16CFG-->
+        <register>
+          <name>IOP16CFG</name>
+          <description>IOP16CFG Description</description>
+          <addressOffset>0x078</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP17CFG-->
+        <register>
+          <name>IOP17CFG</name>
+          <description>IOP17CFG Description</description>
+          <addressOffset>0x07C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP20CFG-->
+        <register>
+          <name>IOP20CFG</name>
+          <description>IOP20CFG Description</description>
+          <addressOffset>0x080</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP21CFG-->
+        <register>
+          <name>IOP21CFG</name>
+          <description>IOP21CFG Description</description>
+          <addressOffset>0x084</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP22CFG-->
+        <register>
+          <name>IOP22CFG</name>
+          <description>IOP22CFG Description</description>
+          <addressOffset>0x088</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP23CFG-->
+        <register>
+          <name>IOP23CFG</name>
+          <description>IOP23CFG Description</description>
+          <addressOffset>0x08C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP24CFG-->
+        <register>
+          <name>IOP24CFG</name>
+          <description>IOP24CFG Description</description>
+          <addressOffset>0x090</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP25CFG-->
+        <register>
+          <name>IOP25CFG</name>
+          <description>IOP25CFG Description</description>
+          <addressOffset>0x094</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP26CFG-->
+        <register>
+          <name>IOP26CFG</name>
+          <description>IOP26CFG Description</description>
+          <addressOffset>0x098</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP27CFG-->
+        <register>
+          <name>IOP27CFG</name>
+          <description>IOP27CFG Description</description>
+          <addressOffset>0x09C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP30CFG-->
+        <register>
+          <name>IOP30CFG</name>
+          <description>IOP30CFG Description</description>
+          <addressOffset>0x0A0</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP31CFG-->
+        <register>
+          <name>IOP31CFG</name>
+          <description>IOP31CFG Description</description>
+          <addressOffset>0x0A4</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP32CFG-->
+        <register>
+          <name>IOP32CFG</name>
+          <description>IOP32CFG Description</description>
+          <addressOffset>0x0A8</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP33CFG-->
+        <register>
+          <name>IOP33CFG</name>
+          <description>IOP33CFG Description</description>
+          <addressOffset>0x0AC</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP34CFG-->
+        <register>
+          <name>IOP34CFG</name>
+          <description>IOP34CFG Description</description>
+          <addressOffset>0x0B0</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP35CFG-->
+        <register>
+          <name>IOP35CFG</name>
+          <description>IOP35CFG Description</description>
+          <addressOffset>0x0B4</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP36CFG-->
+        <register>
+          <name>IOP36CFG</name>
+          <description>IOP36CFG Description</description>
+          <addressOffset>0x0B8</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP37CFG-->
+        <register>
+          <name>IOP37CFG</name>
+          <description>IOP37CFG Description</description>
+          <addressOffset>0x0BC</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP40CFG-->
+        <register>
+          <name>IOP40CFG</name>
+          <description>IOP40CFG Description</description>
+          <addressOffset>0x0C0</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP41CFG-->
+        <register>
+          <name>IOP41CFG</name>
+          <description>IOP41CFG Description</description>
+          <addressOffset>0x0C4</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP42CFG-->
+        <register>
+          <name>IOP42CFG</name>
+          <description>IOP42CFG Description</description>
+          <addressOffset>0x0C8</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP43CFG-->
+        <register>
+          <name>IOP43CFG</name>
+          <description>IOP43CFG Description</description>
+          <addressOffset>0x0CC</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP44CFG-->
+        <register>
+          <name>IOP44CFG</name>
+          <description>IOP44CFG Description</description>
+          <addressOffset>0x0D0</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP45CFG-->
+        <register>
+          <name>IOP45CFG</name>
+          <description>IOP45CFG Description</description>
+          <addressOffset>0x0D4</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP46CFG-->
+        <register>
+          <name>IOP46CFG</name>
+          <description>IOP46CFG Description</description>
+          <addressOffset>0x0D8</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP47CFG-->
+        <register>
+          <name>IOP47CFG</name>
+          <description>IOP47CFG Description</description>
+          <addressOffset>0x0DC</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP50CFG-->
+        <register>
+          <name>IOP50CFG</name>
+          <description>IOP50CFG Description</description>
+          <addressOffset>0x0E0</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP51CFG-->
+        <register>
+          <name>IOP51CFG</name>
+          <description>IOP51CFG Description</description>
+          <addressOffset>0x0E4</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP52CFG-->
+        <register>
+          <name>IOP52CFG</name>
+          <description>IOP52CFG Description</description>
+          <addressOffset>0x0E8</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP53CFG-->
+        <register>
+          <name>IOP53CFG</name>
+          <description>IOP53CFG Description</description>
+          <addressOffset>0x0EC</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP54CFG-->
+        <register>
+          <name>IOP54CFG</name>
+          <description>IOP54CFG Description</description>
+          <addressOffset>0x0F0</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOP55CFG-->
+        <register>
+          <name>IOP55CFG</name>
+          <description>IOP55CFG Description</description>
+          <addressOffset>0x0F4</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--SYS_IMSC-->
+        <register>
+          <name>SYS_IMSC</name>
+          <description>SYS_IMSC Description</description>
+          <addressOffset>0x100</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--SYS_RIS-->
+        <register>
+          <name>SYS_RIS</name>
+          <description>SYS_RIS Description</description>
+          <addressOffset>0x104</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--SYS_MIS-->
+        <register>
+          <name>SYS_MIS</name>
+          <description>SYS_MIS Description</description>
+          <addressOffset>0x108</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--SYS_ICLR-->
+        <register>
+          <name>SYS_ICLR</name>
+          <description>SYS_ICLR Description</description>
+          <addressOffset>0x10C</addressOffset>
+          <size>32</size>
+          <access>write-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--HSI_TRIM-->
+        <register>
+          <name>HSI_TRIM</name>
+          <description>HSI_TRIM Description</description>
+          <addressOffset>0x110</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--SRAMLOCK-->
+        <register>
+          <name>SRAMLOCK</name>
+          <description>SRAMLOCK Description</description>
+          <addressOffset>0x1B0</addressOffset>
+          <size>32</size>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--GPIO0LOCK-->
+        <register>
+          <name>GPIO0LOCK</name>
+          <description>GPIO0LOCK Description</description>
+          <addressOffset>0x1C0</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--GPIO1LOCK-->
+        <register>
+          <name>GPIO1LOCK</name>
+          <description>GPIO1LOCK Description</description>
+          <addressOffset>0x1C4</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--GPIO2LOCK-->
+        <register>
+          <name>GPIO2LOCK</name>
+          <description>GPIO2LOCK Description</description>
+          <addressOffset>0x1C8</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--GPIO3LOCK-->
+        <register>
+          <name>GPIO3LOCK</name>
+          <description>GPIO3LOCK Description</description>
+          <addressOffset>0x1CC</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--GPIO4LOCK-->
+        <register>
+          <name>GPIO4LOCK</name>
+          <description>GPIO4LOCK Description</description>
+          <addressOffset>0x1D0</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--GPIO5LOCK-->
+        <register>
+          <name>GPIO5LOCK</name>
+          <description>GPIO5LOCK Description</description>
+          <addressOffset>0x1D4</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IOCFGLOCK-->
+        <register>
+          <name>IOCFGLOCK</name>
+          <description>IOCFGLOCK Description</description>
+          <addressOffset>0x1FC</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--UIDX-->
+        <register>
+          <name>UIDX</name>
+          <description>UIDX Description</description>
+          <addressOffset>0x500</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--PCRCD-->
+        <register>
+          <name>PCRCD</name>
+          <description>PCRCD Description</description>
+          <addressOffset>0x510</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--UUIDWC0-->
+        <register>
+          <name>UUIDWC0</name>
+          <description>UUIDWC0 Description</description>
+          <addressOffset>0x520</addressOffset>
+          <size>32</size>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--UUIDWC1-->
+        <register>
+          <name>UUIDWC1</name>
+          <description>UUIDWC1 Description</description>
+          <addressOffset>0x524</addressOffset>
+          <size>32</size>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--UUIDWC2-->
+        <register>
+          <name>UUIDWC2</name>
+          <description>UUIDWC2 Description</description>
+          <addressOffset>0x528</addressOffset>
+          <size>32</size>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--UUIDWCS-->
+        <register>
+          <name>UUIDWCS</name>
+          <description>UUIDWCS Description</description>
+          <addressOffset>0x52C</addressOffset>
+          <size>32</size>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+      </registers>
+    </peripheral>
+    <!--GPIO0-->
+    <peripheral>
+      <name>GPIO0</name>
+      <version>1.0</version>
+      <description>GPIO0 Decription</description>
+      <groupName>GPIO</groupName>
+      <baseAddress>0x52000000</baseAddress>
+      <size>32</size>
+      <access>read-write</access>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0xFFF</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <interrupt>
+        <name>GPIO0</name>
+        <description>P0[7:0]  IRQ</description>
+        <value>0</value>
+      </interrupt>
+      <registers>
+        <!--PMS-->
+        <register>
+          <name>PMS</name>
+          <description>PMS Description</description>
+          <addressOffset>0x000</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DOM-->
+        <register>
+          <name>DOM</name>
+          <description>DOM Description</description>
+          <addressOffset>0x004</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DO-->
+        <register>
+          <name>DO</name>
+          <description>DO Description</description>
+          <addressOffset>0x008</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0xFF</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DI-->
+        <register>
+          <name>DI</name>
+          <description>DI Description</description>
+          <addressOffset>0x00c</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue />
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IMSC-->
+        <register>
+          <name>IMSC</name>
+          <description>IMSC Description</description>
+          <addressOffset>0x010</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--RIS-->
+        <register>
+          <name>RIS</name>
+          <description>RIS Description</description>
+          <addressOffset>0x014</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--MIS-->
+        <register>
+          <name>MIS</name>
+          <description>MIS Description</description>
+          <addressOffset>0x018</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--ICLR-->
+        <register>
+          <name>ICLR</name>
+          <description>ICLR Description</description>
+          <addressOffset>0x01c</addressOffset>
+          <size>32</size>
+          <access>write-only</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--ITYPE-->
+        <register>
+          <name>ITYPE</name>
+          <description>ITYPE Description</description>
+          <addressOffset>0x020</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IVAL-->
+        <register>
+          <name>IVAL</name>
+          <description>IVAL Description</description>
+          <addressOffset>0x024</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IANY-->
+        <register>
+          <name>IANY</name>
+          <description>IANY Description</description>
+          <addressOffset>0x028</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DIDB-->
+        <register>
+          <name>DIDB</name>
+          <description>DIDB Description</description>
+          <addressOffset>0x02c</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DOSET-->
+        <register>
+          <name>DOSET</name>
+          <description>DOSET Description</description>
+          <addressOffset>0x030</addressOffset>
+          <size>32</size>
+          <access>write-only</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DOCLR-->
+        <register>
+          <name>DOCLR</name>
+          <description>DOCLR Description</description>
+          <addressOffset>0x034</addressOffset>
+          <size>32</size>
+          <access>write-only</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DR-->
+        <register>
+          <name>DR</name>
+          <description>DR Description</description>
+          <addressOffset>0x038</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0xff</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--SR-->
+        <register>
+          <name>SR</name>
+          <description>SR Description</description>
+          <addressOffset>0x03C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0xff</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+      </registers>
+    </peripheral>
+    <!--GPIO1-->
+    <peripheral derivedFrom="GPIO0">
+      <name>GPIO1</name>
+      <groupName>GPIO</groupName>
+      <baseAddress>0x52800000</baseAddress>
+      <interrupt>
+        <name>GPIO1</name>
+        <description>P1[7:0]  IRQ</description>
+        <value>1</value>
+      </interrupt>
+    </peripheral>
+    <!--GPIO2-->
+    <peripheral derivedFrom="GPIO0">
+      <name>GPIO2</name>
+      <groupName>GPIO</groupName>
+      <baseAddress>0x53000000</baseAddress>
+      <interrupt>
+        <name>GPIO2</name>
+        <description>P2[7:0]  IRQ</description>
+        <value>2</value>
+      </interrupt>
+    </peripheral>
+    <!--GPIO3-->
+    <peripheral derivedFrom="GPIO0">
+      <name>GPIO3</name>
+      <groupName>GPIO</groupName>
+      <baseAddress>0x53800000</baseAddress>
+      <interrupt>
+        <name>GPIO3</name>
+        <description>P3[7:0]  IRQ</description>
+        <value>3</value>
+      </interrupt>
+    </peripheral>
+    <!--GPIO4-->
+    <peripheral derivedFrom="GPIO0">
+      <name>GPIO4</name>
+      <groupName>GPIO</groupName>
+      <baseAddress>0x54000000</baseAddress>
+      <interrupt>
+        <name>GPIO4</name>
+        <description>P4[7:0]  IRQ</description>
+        <value>4</value>
+      </interrupt>
+    </peripheral>
+    <!--GPIO5-->
+    <peripheral derivedFrom="GPIO0">
+      <name>GPIO5</name>
+      <groupName>GPIO</groupName>
+      <baseAddress>0x54800000</baseAddress>
+      <interrupt>
+        <name>GPIO5</name>
+        <description>P5[5:0]  IRQ</description>
+        <value>5</value>
+      </interrupt>
+    </peripheral>
+    <!--WDT-->
+    <peripheral>
+      <name>WDT</name>
+      <version>1.0</version>
+      <description>WDT Decription</description>
+      <groupName>WDT</groupName>
+      <baseAddress>0x47800000</baseAddress>
+      <size>32</size>
+      <access>read-write</access>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0xFFF</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <interrupt>
+        <name>WDT</name>
+        <description>WDT IRQ</description>
+        <value>23</value>
+      </interrupt>
+      <registers>
+        <!--CON-->
+        <register>
+          <name>CON</name>
+          <description>CON Description</description>
+          <addressOffset>0x000</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00005A00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--LOAD-->
+        <register>
+          <name>LOAD</name>
+          <description>LOAD Description</description>
+          <addressOffset>0x004</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--VAL-->
+        <register>
+          <name>VAL</name>
+          <description>VAL Description</description>
+          <addressOffset>0x008</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0xFFFFFFFF</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--RIS-->
+        <register>
+          <name>RIS</name>
+          <description>RIS Description</description>
+          <addressOffset>0x00c</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--MIS-->
+        <register>
+          <name>MIS</name>
+          <description>MIS Description</description>
+          <addressOffset>0x010</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--ICLR-->
+        <register>
+          <name>ICLR</name>
+          <description>ICLR Description</description>
+          <addressOffset>0x014</addressOffset>
+          <size>32</size>
+          <access>write-only</access>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--LOCK-->
+        <register>
+          <name>LOCK</name>
+          <description>LOCK Description</description>
+          <addressOffset>0x500</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+      </registers>
+    </peripheral>
+    <!--WWDT-->
+    <peripheral>
+      <name>WWDT</name>
+      <version>1.0</version>
+      <description>WWDT Decription</description>
+      <groupName>WWDT</groupName>
+      <baseAddress>0x41800000</baseAddress>
+      <size>32</size>
+      <access>read-write</access>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0xFFF</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <interrupt>
+        <name>WWDT</name>
+        <description>WWDT IRQ</description>
+        <value>9</value>
+      </interrupt>
+      <registers>
+        <!--CON-->
+        <register>
+          <name>CON</name>
+          <description>CON Description</description>
+          <addressOffset>0x000</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x80000000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--RL-->
+        <register>
+          <name>RL</name>
+          <description>RL Description</description>
+          <addressOffset>0x004</addressOffset>
+          <size>32</size>
+          <access>write-only</access>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--VAL-->
+        <register>
+          <name>VAL</name>
+          <description>VAL Description</description>
+          <addressOffset>0x008</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x3F</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--RIS-->
+        <register>
+          <name>RIS</name>
+          <description>RIS Description</description>
+          <addressOffset>0x00c</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--MIS-->
+        <register>
+          <name>MIS</name>
+          <description>MIS Description</description>
+          <addressOffset>0x010</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--ICLR-->
+        <register>
+          <name>ICLR</name>
+          <description>ICLR Description</description>
+          <addressOffset>0x014</addressOffset>
+          <size>32</size>
+          <access>write-only</access>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+      </registers>
+    </peripheral>
+    <!--CRC-->
+    <peripheral>
+      <name>CRC</name>
+      <version>1.0</version>
+      <description>CRC Decription</description>
+      <groupName>CRC</groupName>
+      <baseAddress>0x4A000000</baseAddress>
+      <size>32</size>
+      <access>read-write</access>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0xFFF</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <registers>
+        <!--CRCIN-->
+        <register>
+          <name>CRCIN</name>
+          <description>CRCIN Description</description>
+          <addressOffset>0x000</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CRCD-->
+        <register>
+          <name>CRCD</name>
+          <description>CRCD Description</description>
+          <addressOffset>0x004</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+      </registers>
+    </peripheral>
+    <!--HWDIV-->
+    <peripheral>
+      <name>HWDIV</name>
+      <version>1.0</version>
+      <description>HWDIV Decription</description>
+      <groupName>HWDIV</groupName>
+      <baseAddress>0x55000000</baseAddress>
+      <size>32</size>
+      <access>read-write</access>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0xFFF</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <registers>
+        <!--CON-->
+        <register>
+          <name>CON</name>
+          <description>CON Description</description>
+          <addressOffset>0x000</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DIVD-->
+        <register>
+          <name>DIVD</name>
+          <description>DIVD Description</description>
+          <addressOffset>0x004</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DIVS-->
+        <register>
+          <name>DIVS</name>
+          <description>DIVS Description</description>
+          <addressOffset>0x008</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DIVQ-->
+        <register>
+          <name>DIVQ</name>
+          <description>DIVQ Description</description>
+          <addressOffset>0x00C</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DIVR-->
+        <register>
+          <name>DIVR</name>
+          <description>DIVR Description</description>
+          <addressOffset>0x010</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+      </registers>
+    </peripheral>
+    <!--TIMER0-->
+    <peripheral>
+      <name>TIMER0</name>
+      <version>1.0</version>
+      <description>TIMER0 Decription</description>
+      <groupName>TIMER</groupName>
+      <baseAddress>0x46800000</baseAddress>
+      <size>32</size>
+      <access>read-write</access>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0xFFF</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <interrupt>
+        <name>TIMER0</name>
+        <description>Timer0 IRQ</description>
+        <value>19</value>
+      </interrupt>
+      <registers>
+        <!--CON-->
+        <register>
+          <name>CON</name>
+          <description>CON Description</description>
+          <addressOffset>0x000</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x20</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--LOAD-->
+        <register>
+          <name>LOAD</name>
+          <description>LOAD Description</description>
+          <addressOffset>0x004</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--VAL-->
+        <register>
+          <name>VAL</name>
+          <description>VAL Description</description>
+          <addressOffset>0x008</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0xFFFFFFFF</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--RIS-->
+        <register>
+          <name>RIS</name>
+          <description>RIS Description</description>
+          <addressOffset>0x00c</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--MIS-->
+        <register>
+          <name>MIS</name>
+          <description>MIS Description</description>
+          <addressOffset>0x010</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--ICLR-->
+        <register>
+          <name>ICLR</name>
+          <description>ICLR Description</description>
+          <addressOffset>0x014</addressOffset>
+          <size>32</size>
+          <access>write-only</access>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--BGLOAD-->
+        <register>
+          <name>BGLOAD</name>
+          <description>BGLOAD Description</description>
+          <addressOffset>0x018</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+      </registers>
+    </peripheral>
+    <!--TIMER1-->
+    <peripheral derivedFrom="TIMER0">
+      <name>TIMER1</name>
+      <groupName>TIMER</groupName>
+      <baseAddress>0x46800100</baseAddress>
+      <interrupt>
+        <name>TIMER1</name>
+        <description>Timer1IRQ</description>
+        <value>20</value>
+      </interrupt>
+    </peripheral>
+    <!--TIMER2-->
+    <peripheral derivedFrom="TIMER0">
+      <name>TIMER2</name>
+      <groupName>TIMER</groupName>
+      <baseAddress>0x47000000</baseAddress>
+      <interrupt>
+        <name>TIMER2</name>
+        <description>Timer2 IRQ</description>
+        <value>21</value>
+      </interrupt>
+    </peripheral>
+    <!--TIMER3-->
+    <peripheral derivedFrom="TIMER0">
+      <name>TIMER3</name>
+      <groupName>TIMER</groupName>
+      <baseAddress>0x47000100</baseAddress>
+      <interrupt>
+        <name>TIMER3</name>
+        <description>Timer3 IRQ</description>
+        <value>22</value>
+      </interrupt>
+    </peripheral>
+    <!--CCP-->
+    <peripheral>
+      <name>CCP</name>
+      <version>1.0</version>
+      <description>CCP Decription</description>
+      <groupName>CCP</groupName>
+      <baseAddress>0x42800000</baseAddress>
+      <size>32</size>
+      <access>read-write</access>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0xFFF</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <interrupt>
+        <name>CCP</name>
+        <description>CCP  IRQ</description>
+        <value>6</value>
+      </interrupt>
+      <registers>
+        <!--CCPCON0-->
+        <register>
+          <name>CCPCON0</name>
+          <description>CCPCON0 Description</description>
+          <addressOffset>0x000</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CCPLOAD0-->
+        <register>
+          <name>CCPLOAD0</name>
+          <description>CCPLOAD0 Description</description>
+          <addressOffset>0x004</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CCPD0A-->
+        <register>
+          <name>CCPD0A</name>
+          <description>CCPD0A Description</description>
+          <addressOffset>0x008</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CCPD0B-->
+        <register>
+          <name>CCPD0B</name>
+          <description>CCPD0B Description</description>
+          <addressOffset>0x00c</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CCPCON1-->
+        <register>
+          <name>CCPCON1</name>
+          <description>CCPCON1 Description</description>
+          <addressOffset>0x010</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CCPLOAD1-->
+        <register>
+          <name>CCPLOAD1</name>
+          <description>CCPLOAD1 Description</description>
+          <addressOffset>0x014</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CCPD1A-->
+        <register>
+          <name>CCPD1A</name>
+          <description>CCPD1A Description</description>
+          <addressOffset>0x018</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CCPD1B-->
+        <register>
+          <name>CCPD1B</name>
+          <description>CCPD1B Description</description>
+          <addressOffset>0x01C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CCPIMSC-->
+        <register>
+          <name>CCPIMSC</name>
+          <description>CCPIMSC Description</description>
+          <addressOffset>0x040</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CCPRIS-->
+        <register>
+          <name>CCPRIS</name>
+          <description>CCPRIS Description</description>
+          <addressOffset>0x044</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CCPMIS-->
+        <register>
+          <name>CCPMIS</name>
+          <description>CCPMIS Description</description>
+          <addressOffset>0x048</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CCPICLR-->
+        <register>
+          <name>CCPICLR</name>
+          <description>CCPICLR Description</description>
+          <addressOffset>0x04C</addressOffset>
+          <size>32</size>
+          <access>write-only</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CCPRUN-->
+        <register>
+          <name>CCPRUN</name>
+          <description>CCPRUN Description</description>
+          <addressOffset>0x050</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CCPLOCK-->
+        <register>
+          <name>CCPLOCK</name>
+          <description>CCPLOCK Description</description>
+          <addressOffset>0x054</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CAPCON-->
+        <register>
+          <name>CAPCON</name>
+          <description>CAPCON Description</description>
+          <addressOffset>0x058</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CAPCHS-->
+        <register>
+          <name>CAPCHS</name>
+          <description>CAPCHS Description</description>
+          <addressOffset>0x05C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CAP0DAT0-->
+        <register>
+          <name>CAP0DAT0</name>
+          <description>CAP0DAT0 Description</description>
+          <addressOffset>0x060</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CAP1DAT0-->
+        <register>
+          <name>CAP1DAT0</name>
+          <description>CAP1DAT0 Description</description>
+          <addressOffset>0x064</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CAP2DAT0-->
+        <register>
+          <name>CAP2DAT0</name>
+          <description>CAP2DAT0 Description</description>
+          <addressOffset>0x068</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CAP3DAT0-->
+        <register>
+          <name>CAP3DAT0</name>
+          <description>CAP3DAT0 Description</description>
+          <addressOffset>0x06C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+      </registers>
+    </peripheral>
+    <!--EPWM-->
+    <peripheral>
+      <name>EPWM</name>
+      <version>1.0</version>
+      <description>EPWM Decription</description>
+      <groupName>EPWM</groupName>
+      <baseAddress>0x4A800000</baseAddress>
+      <size>32</size>
+      <access>read-write</access>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0xFFF</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <interrupt>
+        <name>EPWM</name>
+        <description>EPWM IRQ</description>
+        <value>10</value>
+      </interrupt>
+      <registers>
+        <!--CLKPSC-->
+        <register>
+          <name>CLKPSC</name>
+          <description>CLKPSC Description</description>
+          <addressOffset>0x000</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CLKDIV-->
+        <register>
+          <name>CLKDIV</name>
+          <description>CLKDIV Description</description>
+          <addressOffset>0x004</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CON-->
+        <register>
+          <name>CON</name>
+          <description>CON Description</description>
+          <addressOffset>0x008</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CON2-->
+        <register>
+          <name>CON2</name>
+          <description>CON2 Description</description>
+          <addressOffset>0x00C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CON3-->
+        <register>
+          <name>CON3</name>
+          <description>CON3 Description</description>
+          <addressOffset>0x010</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--PERIOD0-->
+        <register>
+          <name>PERIOD0</name>
+          <description>PERIOD0 Description</description>
+          <addressOffset>0x014</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--PERIOD1-->
+        <register>
+          <name>PERIOD1</name>
+          <description>PERIOD1 Description</description>
+          <addressOffset>0x018</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--PERIOD2-->
+        <register>
+          <name>PERIOD2</name>
+          <description>PERIOD2 Description</description>
+          <addressOffset>0x01C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--PERIOD3-->
+        <register>
+          <name>PERIOD3</name>
+          <description>PERIOD3 Description</description>
+          <addressOffset>0x020</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CMPDAT0-->
+        <register>
+          <name>CMPDAT0</name>
+          <description>CMPDAT0 Description</description>
+          <addressOffset>0x02C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CMPDAT1-->
+        <register>
+          <name>CMPDAT1</name>
+          <description>CMPDAT1 Description</description>
+          <addressOffset>0x030</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CMPDAT2-->
+        <register>
+          <name>CMPDAT2</name>
+          <description>CMPDAT2 Description</description>
+          <addressOffset>0x034</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CMPDAT3-->
+        <register>
+          <name>CMPDAT3</name>
+          <description>CMPDAT3 Description</description>
+          <addressOffset>0x038</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--POREMAP-->
+        <register>
+          <name>POREMAP</name>
+          <description>POREMAP Description</description>
+          <addressOffset>0x044</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--POEN-->
+        <register>
+          <name>POEN</name>
+          <description>POEN Description</description>
+          <addressOffset>0x048</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x543210</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--BRKCTL-->
+        <register>
+          <name>BRKCTL</name>
+          <description>BRKCTL Description</description>
+          <addressOffset>0x04C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DTCTL-->
+        <register>
+          <name>DTCTL</name>
+          <description>DTCTL Description</description>
+          <addressOffset>0x050</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--MASK-->
+        <register>
+          <name>MASK</name>
+          <description>MASK Description</description>
+          <addressOffset>0x054</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--MASKNXT-->
+        <register>
+          <name>MASKNXT</name>
+          <description>MASKNXT Description</description>
+          <addressOffset>0x058</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CMPTGD0-->
+        <register>
+          <name>CMPTGD0</name>
+          <description>CMPTGD0 Description</description>
+          <addressOffset>0x05c</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CMPTGD1-->
+        <register>
+          <name>CMPTGD1</name>
+          <description>CMPTGD1 Description</description>
+          <addressOffset>0x060</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IMSC-->
+        <register>
+          <name>IMSC</name>
+          <description>IMSC Description</description>
+          <addressOffset>0x064</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--RIS-->
+        <register>
+          <name>RIS</name>
+          <description>RIS Description</description>
+          <addressOffset>0x068</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--MIS-->
+        <register>
+          <name>MIS</name>
+          <description>MIS Description</description>
+          <addressOffset>0x06c</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--ICLR-->
+        <register>
+          <name>ICLR</name>
+          <description>ICLR Description</description>
+          <addressOffset>0x070</addressOffset>
+          <size>32</size>
+          <access>write-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IFA-->
+        <register>
+          <name>IFA</name>
+          <description>IFA Description</description>
+          <addressOffset>0x074</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--LOCK-->
+        <register>
+          <name>LOCK</name>
+          <description>LOCK Description</description>
+          <addressOffset>0x078</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--BRKRDT-->
+        <register>
+          <name>BRKRDT</name>
+          <description>BRKRDT Description</description>
+          <addressOffset>0x07C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+      </registers>
+    </peripheral>
+    <!--UART0-->
+    <peripheral>
+      <name>UART0</name>
+      <version>1.0</version>
+      <description>UART0 Decription</description>
+      <groupName>UART</groupName>
+      <baseAddress>0x44800000</baseAddress>
+      <size>32</size>
+      <access>read-write</access>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0xFFF</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <interrupt>
+        <name>UART0</name>
+        <description>UART0 IRQ</description>
+        <value>15</value>
+      </interrupt>
+      <registers>
+        <!--RBR-->
+        <register>
+          <name>RBR</name>
+          <description>RBR Description</description>
+          <addressOffset>0x000</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--THR-->
+        <register>
+          <name>THR</name>
+          <description>THR Description</description>
+          <addressOffset>0x004</addressOffset>
+          <size>32</size>
+          <access>write-only</access>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DLR-->
+        <register>
+          <name>DLR</name>
+          <description>DLR Description</description>
+          <addressOffset>0x008</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0001</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IER-->
+        <register>
+          <name>IER</name>
+          <description>IER Description</description>
+          <addressOffset>0x00c</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IIR-->
+        <register>
+          <name>IIR</name>
+          <description>IIR Description</description>
+          <addressOffset>0x010</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x01</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--FCR-->
+        <register>
+          <name>FCR</name>
+          <description>FCR Description</description>
+          <addressOffset>0x014</addressOffset>
+          <size>32</size>
+          <access>write-only</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--LCR-->
+        <register>
+          <name>LCR</name>
+          <description>LCR Description</description>
+          <addressOffset>0x018</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--MCR-->
+        <register>
+          <name>MCR</name>
+          <description>MCR Description</description>
+          <addressOffset>0x01C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--LSR-->
+        <register>
+          <name>LSR</name>
+          <description>LSR Description</description>
+          <addressOffset>0x020</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x60</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--MSR-->
+        <register>
+          <name>MSR</name>
+          <description>MSR Description</description>
+          <addressOffset>0x024</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--SCR-->
+        <register>
+          <name>SCR</name>
+          <description>SCR Description</description>
+          <addressOffset>0x028</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--EFR-->
+        <register>
+          <name>EFR</name>
+          <description>EFR Description</description>
+          <addressOffset>0x02C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--XON1-->
+        <register>
+          <name>XON1</name>
+          <description>XON1 Description</description>
+          <addressOffset>0x030</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--XON2-->
+        <register>
+          <name>XON2</name>
+          <description>XON2 Description</description>
+          <addressOffset>0x034</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--XOFF1-->
+        <register>
+          <name>XOFF1</name>
+          <description>XOFF1 Description</description>
+          <addressOffset>0x038</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--XOFF2-->
+        <register>
+          <name>XOFF2</name>
+          <description>XOFF2 Description</description>
+          <addressOffset>0x03C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+      </registers>
+    </peripheral>
+    <!--UART1-->
+    <peripheral derivedFrom="UART0">
+      <name>UART1</name>
+      <groupName>UART</groupName>
+      <baseAddress>0x45000000</baseAddress>
+      <interrupt>
+        <name>UART1</name>
+        <description>UART1 IRQ</description>
+        <value>16</value>
+      </interrupt>
+    </peripheral>
+    <!--IIC0-->
+    <peripheral>
+      <name>IIC0</name>
+      <version>1.0</version>
+      <description>IIC0 Decription</description>
+      <groupName>IIC</groupName>
+      <baseAddress>0x48000000</baseAddress>
+      <size>32</size>
+      <access>read-write</access>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0xFFF</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <interrupt>
+        <name>IIC0</name>
+        <description>I2C0 IRQ</description>
+        <value>24</value>
+      </interrupt>
+      <registers>
+        <!--CONSET-->
+        <register>
+          <name>CONSET</name>
+          <description>CONSET Description</description>
+          <addressOffset>0x000</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CONCLR-->
+        <register>
+          <name>CONCLR</name>
+          <description>CONCLR Description</description>
+          <addressOffset>0x004</addressOffset>
+          <size>32</size>
+          <access>write-only</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--STAT-->
+        <register>
+          <name>STAT</name>
+          <description>STAT Description</description>
+          <addressOffset>0x008</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0xF8</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DAT-->
+        <register>
+          <name>DAT</name>
+          <description>DAT Description</description>
+          <addressOffset>0x00C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CLK-->
+        <register>
+          <name>CLK</name>
+          <description>CLK Description</description>
+          <addressOffset>0x010</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--ADR0-->
+        <register>
+          <name>ADR0</name>
+          <description>ADR0 Description</description>
+          <addressOffset>0x014</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--ADM0-->
+        <register>
+          <name>ADM0</name>
+          <description>ADM0 Description</description>
+          <addressOffset>0x018</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0xFE</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--XADR0-->
+        <register>
+          <name>XADR0</name>
+          <description>XADR0 Description</description>
+          <addressOffset>0x01C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--XADM0-->
+        <register>
+          <name>XADM0</name>
+          <description>XADM0 Description</description>
+          <addressOffset>0x020</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x1FE</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--RST-->
+        <register>
+          <name>RST</name>
+          <description>RST Description</description>
+          <addressOffset>0x024</addressOffset>
+          <size>32</size>
+          <access>write-only</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--ADR1-->
+        <register>
+          <name>ADR1</name>
+          <description>ADR1 Description</description>
+          <addressOffset>0x028</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--ADM1-->
+        <register>
+          <name>ADM1</name>
+          <description>ADM1 Description</description>
+          <addressOffset>0x02C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0xFE</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--ADR2-->
+        <register>
+          <name>ADR2</name>
+          <description>ADR2 Description</description>
+          <addressOffset>0x030</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--ADM2-->
+        <register>
+          <name>ADM2</name>
+          <description>ADM2 Description</description>
+          <addressOffset>0x034</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0xFE</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--ADR3-->
+        <register>
+          <name>ADR3</name>
+          <description>ADR3 Description</description>
+          <addressOffset>0x038</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--ADM3-->
+        <register>
+          <name>ADM3</name>
+          <description>ADM3 Description</description>
+          <addressOffset>0x03C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0xFE</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+      </registers>
+    </peripheral>
+    <!--SSP0-->
+    <peripheral>
+      <name>SSP0</name>
+      <version>1.0</version>
+      <description>SSP0 Decription</description>
+      <groupName>SSP</groupName>
+      <baseAddress>0x43800000</baseAddress>
+      <size>32</size>
+      <access>read-write</access>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0xFFF</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <interrupt>
+        <name>SSP0</name>
+        <description>SSP0 IRQ</description>
+        <value>26</value>
+      </interrupt>
+      <registers>
+        <!--CON-->
+        <register>
+          <name>CON</name>
+          <description>CON Description</description>
+          <addressOffset>0x000</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--STAT-->
+        <register>
+          <name>STAT</name>
+          <description>STAT Description</description>
+          <addressOffset>0x004</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x03</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DAT-->
+        <register>
+          <name>DAT</name>
+          <description>DAT Description</description>
+          <addressOffset>0x008</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CLK-->
+        <register>
+          <name>CLK</name>
+          <description>CLK Description</description>
+          <addressOffset>0x00C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IMSC-->
+        <register>
+          <name>IMSC</name>
+          <description>IMSC Description</description>
+          <addressOffset>0x010</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--RIS-->
+        <register>
+          <name>RIS</name>
+          <description>RIS Description</description>
+          <addressOffset>0x014</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x8</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--MIS-->
+        <register>
+          <name>MIS</name>
+          <description>MIS Description</description>
+          <addressOffset>0x018</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--ICLR-->
+        <register>
+          <name>ICLR</name>
+          <description>ICLR Description</description>
+          <addressOffset>0x01C</addressOffset>
+          <size>32</size>
+          <access>write-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CSCR-->
+        <register>
+          <name>CSCR</name>
+          <description>CSCR Description</description>
+          <addressOffset>0x028</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+      </registers>
+    </peripheral>
+    <!--ADC0-->
+    <peripheral>
+      <name>ADC0</name>
+      <version>1.0</version>
+      <description>ADC0 Decription</description>
+      <groupName>ADC</groupName>
+      <baseAddress>0x43000000</baseAddress>
+      <size>32</size>
+      <access>read-write</access>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0xFFF</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <interrupt>
+        <name>ADC0</name>
+        <description>ADC0 IRQ</description>
+        <value>7</value>
+      </interrupt>
+      <registers>
+        <!--CON-->
+        <register>
+          <name>CON</name>
+          <description>CON Description</description>
+          <addressOffset>0x000</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CON2-->
+        <register>
+          <name>CON2</name>
+          <description>CON2 Description</description>
+          <addressOffset>0x004</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--HWTG-->
+        <register>
+          <name>HWTG</name>
+          <description>HWTG Description</description>
+          <addressOffset>0x008</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--SCAN-->
+        <register>
+          <name>SCAN</name>
+          <description>SCAN Description</description>
+          <addressOffset>0x010</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CMP0-->
+        <register>
+          <name>CMP0</name>
+          <description>CMP0 Description</description>
+          <addressOffset>0x014</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IMSC-->
+        <register>
+          <name>IMSC</name>
+          <description>IMSC Description</description>
+          <addressOffset>0x01C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--RIS-->
+        <register>
+          <name>RIS</name>
+          <description>RIS Description</description>
+          <addressOffset>0x020</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--MIS-->
+        <register>
+          <name>MIS</name>
+          <description>MIS Description</description>
+          <addressOffset>0x024</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--ICLR-->
+        <register>
+          <name>ICLR</name>
+          <description>ICLR Description</description>
+          <addressOffset>0x028</addressOffset>
+          <size>32</size>
+          <access>write-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--LOCK-->
+        <register>
+          <name>LOCK</name>
+          <description>LOCK Description</description>
+          <addressOffset>0x02C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA0-->
+        <register>
+          <name>DATA0</name>
+          <description>DATA0 Description</description>
+          <addressOffset>0x080</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA1-->
+        <register>
+          <name>DATA1</name>
+          <description>DATA1 Description</description>
+          <addressOffset>0x084</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA2-->
+        <register>
+          <name>DATA2</name>
+          <description>DATA2 Description</description>
+          <addressOffset>0x088</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA3-->
+        <register>
+          <name>DATA3</name>
+          <description>DATA3 Description</description>
+          <addressOffset>0x08C</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA4-->
+        <register>
+          <name>DATA4</name>
+          <description>DATA4 Description</description>
+          <addressOffset>0x090</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA5-->
+        <register>
+          <name>DATA5</name>
+          <description>DATA5 Description</description>
+          <addressOffset>0x094</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA6-->
+        <register>
+          <name>DATA6</name>
+          <description>DATA6 Description</description>
+          <addressOffset>0x098</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA7-->
+        <register>
+          <name>DATA7</name>
+          <description>DATA7 Description</description>
+          <addressOffset>0x09C</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA8-->
+        <register>
+          <name>DATA8</name>
+          <description>DATA8 Description</description>
+          <addressOffset>0x0A0</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA9-->
+        <register>
+          <name>DATA9</name>
+          <description>DATA9 Description</description>
+          <addressOffset>0x0A4</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA10-->
+        <register>
+          <name>DATA10</name>
+          <description>DATA10 Description</description>
+          <addressOffset>0x0A8</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA11-->
+        <register>
+          <name>DATA11</name>
+          <description>DATA11 Description</description>
+          <addressOffset>0x0AC</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA12-->
+        <register>
+          <name>DATA12</name>
+          <description>DATA12 Description</description>
+          <addressOffset>0x0B0</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA13-->
+        <register>
+          <name>DATA13</name>
+          <description>DATA13 Description</description>
+          <addressOffset>0x0B4</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA14-->
+        <register>
+          <name>DATA14</name>
+          <description>DATA14 Description</description>
+          <addressOffset>0x0B8</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA15-->
+        <register>
+          <name>DATA15</name>
+          <description>DATA15 Description</description>
+          <addressOffset>0x0BC</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA16-->
+        <register>
+          <name>DATA16</name>
+          <description>DATA16 Description</description>
+          <addressOffset>0x0C0</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA17-->
+        <register>
+          <name>DATA17</name>
+          <description>DATA17 Description</description>
+          <addressOffset>0x0C4</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA18-->
+        <register>
+          <name>DATA18</name>
+          <description>DATA18 Description</description>
+          <addressOffset>0x0C8</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA19-->
+        <register>
+          <name>DATA19</name>
+          <description>DATA19 Description</description>
+          <addressOffset>0x0CC</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+      </registers>
+    </peripheral>
+    <!--ADCB-->
+    <peripheral>
+      <name>ADCB</name>
+      <version>1.0</version>
+      <description>ADCB Decription</description>
+      <groupName>ADCB</groupName>
+      <baseAddress>0x4D800000</baseAddress>
+      <size>32</size>
+      <access>read-write</access>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0xFFF</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <interrupt>
+        <name>ADCB</name>
+        <description>ADCB IRQ</description>
+        <value>12</value>
+      </interrupt>
+      <registers>
+        <!--CON-->
+        <register>
+          <name>CON</name>
+          <description>CON Description</description>
+          <addressOffset>0x000</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x000D000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CON2-->
+        <register>
+          <name>CON2</name>
+          <description>CON2 Description</description>
+          <addressOffset>0x004</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--HWTG-->
+        <register>
+          <name>HWTG</name>
+          <description>HWTG Description</description>
+          <addressOffset>0x008</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--PWMTGDLY-->
+        <register>
+          <name>PWMTGDLY</name>
+          <description>PWMTGDLY Description</description>
+          <addressOffset>0x00C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--SCAN-->
+        <register>
+          <name>SCAN</name>
+          <description>SCAN Description</description>
+          <addressOffset>0x010</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CMP0-->
+        <register>
+          <name>CMP0</name>
+          <description>CMP0 Description</description>
+          <addressOffset>0x014</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CMP1-->
+        <register>
+          <name>CMP1</name>
+          <description>CMP1 Description</description>
+          <addressOffset>0x018</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IMSC-->
+        <register>
+          <name>IMSC</name>
+          <description>IMSC Description</description>
+          <addressOffset>0x01C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--RIS-->
+        <register>
+          <name>RIS</name>
+          <description>RIS Description</description>
+          <addressOffset>0x020</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--MIS-->
+        <register>
+          <name>MIS</name>
+          <description>MIS Description</description>
+          <addressOffset>0x024</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--ICLR-->
+        <register>
+          <name>ICLR</name>
+          <description>ICLR Description</description>
+          <addressOffset>0x028</addressOffset>
+          <size>32</size>
+          <access>write-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--LOCK-->
+        <register>
+          <name>LOCK</name>
+          <description>LOCK Description</description>
+          <addressOffset>0x02C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CHEPWM-->
+        <register>
+          <name>CHEPWM</name>
+          <description>CHEPWM Description</description>
+          <addressOffset>0x030</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CHPTG0-->
+        <register>
+          <name>CHPTG0</name>
+          <description>CHPTG0 Description</description>
+          <addressOffset>0x034</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CHPTG1-->
+        <register>
+          <name>CHPTG1</name>
+          <description>CHPTG1 Description</description>
+          <addressOffset>0x038</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--TEST-->
+        <register>
+          <name>TEST</name>
+          <description>TEST Description</description>
+          <addressOffset>0x048</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA0-->
+        <register>
+          <name>DATA0</name>
+          <description>DATA0 Description</description>
+          <addressOffset>0x080</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA1-->
+        <register>
+          <name>DATA1</name>
+          <description>DATA1 Description</description>
+          <addressOffset>0x084</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA2-->
+        <register>
+          <name>DATA2</name>
+          <description>DATA2 Description</description>
+          <addressOffset>0x088</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA3-->
+        <register>
+          <name>DATA3</name>
+          <description>DATA3 Description</description>
+          <addressOffset>0x08C</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA4-->
+        <register>
+          <name>DATA4</name>
+          <description>DATA4 Description</description>
+          <addressOffset>0x090</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA5-->
+        <register>
+          <name>DATA5</name>
+          <description>DATA5 Description</description>
+          <addressOffset>0x094</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA6-->
+        <register>
+          <name>DATA6</name>
+          <description>DATA6 Description</description>
+          <addressOffset>0x098</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA7-->
+        <register>
+          <name>DATA7</name>
+          <description>DATA7 Description</description>
+          <addressOffset>0x09C</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA8-->
+        <register>
+          <name>DATA8</name>
+          <description>DATA8 Description</description>
+          <addressOffset>0x0A0</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA9-->
+        <register>
+          <name>DATA9</name>
+          <description>DATA9 Description</description>
+          <addressOffset>0x0A4</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA10-->
+        <register>
+          <name>DATA10</name>
+          <description>DATA10 Description</description>
+          <addressOffset>0x0A8</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA11-->
+        <register>
+          <name>DATA11</name>
+          <description>DATA11 Description</description>
+          <addressOffset>0x0AC</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA12-->
+        <register>
+          <name>DATA12</name>
+          <description>DATA12 Description</description>
+          <addressOffset>0x0B0</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA13-->
+        <register>
+          <name>DATA13</name>
+          <description>DATA13 Description</description>
+          <addressOffset>0x0B4</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA14-->
+        <register>
+          <name>DATA14</name>
+          <description>DATA14 Description</description>
+          <addressOffset>0x0B8</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA15-->
+        <register>
+          <name>DATA15</name>
+          <description>DATA15 Description</description>
+          <addressOffset>0x0BC</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA16-->
+        <register>
+          <name>DATA16</name>
+          <description>DATA16 Description</description>
+          <addressOffset>0x0C0</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA17-->
+        <register>
+          <name>DATA17</name>
+          <description>DATA17 Description</description>
+          <addressOffset>0x0C4</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA18-->
+        <register>
+          <name>DATA18</name>
+          <description>DATA18 Description</description>
+          <addressOffset>0x0C8</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DATA19-->
+        <register>
+          <name>DATA19</name>
+          <description>DATA19 Description</description>
+          <addressOffset>0x0CC</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+      </registers>
+    </peripheral>
+    <!--OP0-->
+    <peripheral>
+      <name>OP0</name>
+      <version>1.0</version>
+      <description>OP0 Decription</description>
+      <groupName>OP</groupName>
+      <baseAddress>0x4C800000</baseAddress>
+      <size>32</size>
+      <access>read-write</access>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0xFFF</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <registers>
+        <!--CON0-->
+        <register>
+          <name>CON0</name>
+          <description>CON0 Description</description>
+          <addressOffset>0x000</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CON1-->
+        <register>
+          <name>CON1</name>
+          <description>CON1 Description</description>
+          <addressOffset>0x004</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x10</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--ADJE-->
+        <register>
+          <name>ADJE</name>
+          <description>ADJE Description</description>
+          <addressOffset>0x008</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+      </registers>
+    </peripheral>
+    <!--OP1-->
+    <peripheral derivedFrom="OP0">
+      <name>OP1</name>
+      <groupName>OP</groupName>
+      <baseAddress>0x4C80000C</baseAddress>
+    </peripheral>
+    <!--PGA0-->
+    <peripheral>
+      <name>PGA0</name>
+      <version>1.0</version>
+      <description>PGA0 Decription</description>
+      <groupName>PGA</groupName>
+      <baseAddress>0x4C800018</baseAddress>
+      <size>32</size>
+      <access>read-write</access>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0xFFF</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <registers>
+        <!--CON-->
+        <register>
+          <name>CON</name>
+          <description>CON Description</description>
+          <addressOffset>0x000</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+      </registers>
+    </peripheral>
+    <!--PGA1-->
+    <peripheral derivedFrom="PGA0">
+      <name>PGA1</name>
+      <groupName>PGA</groupName>
+      <baseAddress>0x4C800024</baseAddress>
+    </peripheral>
+    <!--ACMP-->
+    <peripheral>
+      <name>ACMP</name>
+      <version>1.0</version>
+      <description>ACMP Decription</description>
+      <groupName>ACMP</groupName>
+      <baseAddress>0x4D000000</baseAddress>
+      <size>32</size>
+      <access>read-write</access>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0xFFF</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <interrupt>
+        <name>ACMP</name>
+        <description>ACMP IRQ</description>
+        <value>13</value>
+      </interrupt>
+      <registers>
+        <!--C0CON0-->
+        <register>
+          <name>C0CON0</name>
+          <description>C0CON0 Description</description>
+          <addressOffset>0x000</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--C0CON1-->
+        <register>
+          <name>C0CON1</name>
+          <description>C0CON1 Description</description>
+          <addressOffset>0x004</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x10</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--C0CON2-->
+        <register>
+          <name>C0CON2</name>
+          <description>C0CON2 Description</description>
+          <addressOffset>0x008</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--C0ADJE-->
+        <register>
+          <name>C0ADJE</name>
+          <description>C0ADJE Description</description>
+          <addressOffset>0x00C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--C1CON0-->
+        <register>
+          <name>C1CON0</name>
+          <description>C1CON0 Description</description>
+          <addressOffset>0x010</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--C1CON1-->
+        <register>
+          <name>C1CON1</name>
+          <description>C1CON1 Description</description>
+          <addressOffset>0x014</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x10</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--C1CON2-->
+        <register>
+          <name>C1CON2</name>
+          <description>C1CON2 Description</description>
+          <addressOffset>0x018</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--C1ADJE-->
+        <register>
+          <name>C1ADJE</name>
+          <description>C1ADJE Description</description>
+          <addressOffset>0x01C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CVRCON-->
+        <register>
+          <name>CVRCON</name>
+          <description>CVRCON Description</description>
+          <addressOffset>0x020</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CVECON-->
+        <register>
+          <name>CVECON</name>
+          <description>CVECON Description</description>
+          <addressOffset>0x024</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--IMSC-->
+        <register>
+          <name>IMSC</name>
+          <description>IMSC Description</description>
+          <addressOffset>0x028</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--RIS-->
+        <register>
+          <name>RIS</name>
+          <description>RIS Description</description>
+          <addressOffset>0x02C</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--MIS-->
+        <register>
+          <name>MIS</name>
+          <description>MIS Description</description>
+          <addressOffset>0x030</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--ICLR-->
+        <register>
+          <name>ICLR</name>
+          <description>ICLR Description</description>
+          <addressOffset>0x034</addressOffset>
+          <size>32</size>
+          <access>write-only</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--LOCK-->
+        <register>
+          <name>LOCK</name>
+          <description>LOCK Description</description>
+          <addressOffset>0x038</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+      </registers>
+    </peripheral>
+    <!--FMC-->
+    <peripheral>
+      <name>FMC</name>
+      <version>1.0</version>
+      <description>FMC Decription</description>
+      <groupName>FMC</groupName>
+      <baseAddress>0x49800000</baseAddress>
+      <size>32</size>
+      <access>read-write</access>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0xFFF</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <registers>
+        <!--CON-->
+        <register>
+          <name>CON</name>
+          <description>CON Description</description>
+          <addressOffset>0x000</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue />
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--ADR-->
+        <register>
+          <name>ADR</name>
+          <description>ADR Description</description>
+          <addressOffset>0x004</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--DAT-->
+        <register>
+          <name>DAT</name>
+          <description>DAT Description</description>
+          <addressOffset>0x008</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CMD-->
+        <register>
+          <name>CMD</name>
+          <description>CMD Description</description>
+          <addressOffset>0x00C</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--LOCK-->
+        <register>
+          <name>LOCK</name>
+          <description>LOCK Description</description>
+          <addressOffset>0x010</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CRCEA-->
+        <register>
+          <name>CRCEA</name>
+          <description>CRCEA Description</description>
+          <addressOffset>0x020</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0xFFFF</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CRCIN-->
+        <register>
+          <name>CRCIN</name>
+          <description>CRCIN Description</description>
+          <addressOffset>0x024</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--CRCD-->
+        <register>
+          <name>CRCD</name>
+          <description>CRCD Description</description>
+          <addressOffset>0x028</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x0</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+      </registers>
+    </peripheral>
+    <!--UID-->
+    <peripheral>
+      <name>UID</name>
+      <version>1.0</version>
+      <description>UID Decription</description>
+      <groupName>UID</groupName>
+      <baseAddress>0x18000000</baseAddress>
+      <size>32</size>
+      <access>read-write</access>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0xFFF</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <registers>
+        <!--UID0-->
+        <register>
+          <name>UID0</name>
+          <description>UID0 Description</description>
+          <addressOffset>0x004</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--UID1-->
+        <register>
+          <name>UID1</name>
+          <description>UID1 Description</description>
+          <addressOffset>0x008</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+        <!--UID2-->
+        <register>
+          <name>UID2</name>
+          <description>UID2 Description</description>
+          <addressOffset>0x00C</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetMask>0xFFFFFFFF</resetMask>
+        </register>
+      </registers>
+    </peripheral>
+  </peripherals>
+</device>

@@ -1,0 +1,9 @@
+mypy
+prek
+psutil
+pytest
+requests-doh
+ruff
+serstor
+svdsuite
+types-psutil

@@ -1,0 +1,26 @@
+{
+  "configurations": [
+    {
+      "args": [
+        "ingest",
+        "tmp/",
+        "map"
+      ],
+      "module": "svdmap",
+      "name": "svdmap: ingest",
+      "request": "launch",
+      "type": "debugpy"
+    },
+    {
+      "args": [
+        "check",
+        "map"
+      ],
+      "module": "svdmap",
+      "name": "svdmap: check",
+      "request": "launch",
+      "type": "debugpy"
+    }
+  ],
+  "version": "0.2.0"
+}

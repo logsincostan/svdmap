@@ -1,0 +1,7 @@
+*.pyc
+*.cache
+*.tar.gz
+*-journal
+cache/
+*.egg-info/
+test.json

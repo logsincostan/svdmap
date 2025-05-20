@@ -1,0 +1,255 @@
+stages:
+  - dependencies
+  - test
+  - collect
+  - parse
+  - merge
+  - verify
+  - publish
+
+default:
+  image: harbor.sit.fraunhofer.de/sse-public/python-ci:latest
+  tags:
+    - ITT-Service-Runner
+
+dependencies:
+  stage: dependencies
+  script:
+    - python ci.py 0 0 1 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+
+test0:
+  stage: test
+  script:
+    - python ci.py 1 0 2 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+
+test1:
+  stage: test
+  timeout: 6h
+  script:
+    - python ci.py 1 1 2 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+
+collect:
+  stage: collect
+  timeout: 6h
+  script:
+    - python ci.py 2 0 1 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+
+parse0:
+  stage: parse
+  timeout: 6h
+  script:
+    - python ci.py 3 0 20 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+  artifacts:
+    paths:
+      - map0.tar.gz
+
+parse1:
+  stage: parse
+  timeout: 6h
+  script:
+    - python ci.py 3 1 20 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+  artifacts:
+    paths:
+      - map1.tar.gz
+
+parse2:
+  stage: parse
+  timeout: 6h
+  script:
+    - python ci.py 3 2 20 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+  artifacts:
+    paths:
+      - map2.tar.gz
+
+parse3:
+  stage: parse
+  timeout: 6h
+  script:
+    - python ci.py 3 3 20 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+  artifacts:
+    paths:
+      - map3.tar.gz
+
+parse4:
+  stage: parse
+  timeout: 6h
+  script:
+    - python ci.py 3 4 20 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+  artifacts:
+    paths:
+      - map4.tar.gz
+
+parse5:
+  stage: parse
+  timeout: 6h
+  script:
+    - python ci.py 3 5 20 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+  artifacts:
+    paths:
+      - map5.tar.gz
+
+parse6:
+  stage: parse
+  timeout: 6h
+  script:
+    - python ci.py 3 6 20 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+  artifacts:
+    paths:
+      - map6.tar.gz
+
+parse7:
+  stage: parse
+  timeout: 6h
+  script:
+    - python ci.py 3 7 20 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+  artifacts:
+    paths:
+      - map7.tar.gz
+
+parse8:
+  stage: parse
+  timeout: 6h
+  script:
+    - python ci.py 3 8 20 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+  artifacts:
+    paths:
+      - map8.tar.gz
+
+parse9:
+  stage: parse
+  timeout: 6h
+  script:
+    - python ci.py 3 9 20 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+  artifacts:
+    paths:
+      - map9.tar.gz
+parse10:
+  stage: parse
+  timeout: 6h
+  script:
+    - python ci.py 3 10 20 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+  artifacts:
+    paths:
+      - map10.tar.gz
+
+parse11:
+  stage: parse
+  timeout: 6h
+  script:
+    - python ci.py 3 11 20 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+  artifacts:
+    paths:
+      - map11.tar.gz
+
+parse12:
+  stage: parse
+  timeout: 6h
+  script:
+    - python ci.py 3 12 20 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+  artifacts:
+    paths:
+      - map12.tar.gz
+
+parse13:
+  stage: parse
+  timeout: 6h
+  script:
+    - python ci.py 3 13 20 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+  artifacts:
+    paths:
+      - map13.tar.gz
+
+parse14:
+  stage: parse
+  timeout: 6h
+  script:
+    - python ci.py 3 14 20 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+  artifacts:
+    paths:
+      - map14.tar.gz
+
+parse15:
+  stage: parse
+  timeout: 6h
+  script:
+    - python ci.py 3 15 20 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+  artifacts:
+    paths:
+      - map15.tar.gz
+
+parse16:
+  stage: parse
+  timeout: 6h
+  script:
+    - python ci.py 3 16 20 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+  artifacts:
+    paths:
+      - map16.tar.gz
+
+parse17:
+  stage: parse
+  timeout: 6h
+  script:
+    - python ci.py 3 17 20 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+  artifacts:
+    paths:
+      - map17.tar.gz
+
+parse18:
+  stage: parse
+  timeout: 6h
+  script:
+    - python ci.py 3 18 20 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+  artifacts:
+    paths:
+      - map18.tar.gz
+
+parse19:
+  stage: parse
+  timeout: 6h
+  script:
+    - python ci.py 3 19 20 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+  artifacts:
+    paths:
+      - map19.tar.gz
+
+merge:
+  stage: merge
+  timeout: 6h
+  script:
+    - python ci.py 4 0 1 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+
+verify:
+  stage: verify
+  timeout: 6h
+  script:
+    - python ci.py 5 0 1 https://ci:$GIT_TOKEN@git.sit.fraunhofer.de/pip_packages/svdmap.git "$CI_COMMIT_REF_NAME"
+
+pypi:
+  stage: publish
+
+  script:
+    - python -m build --wheel
+    - python -m twine upload dist/*
+
+  rules:
+    - changes:
+      - pyproject.toml
+
+github:
+  stage: publish
+
+  before_script:
+      - eval $(ssh-agent -s)
+      - chmod 400 "$SSH_PRIVATE_KEY"
+      - ssh-add "$SSH_PRIVATE_KEY"
+      - mkdir -p ~/.ssh
+      - chmod 700 ~/.ssh
+      # github keys
+      - echo '|1|japBoVFJ11A9gygGWkXyu57+rdY=|jAtFFTwEc2FtXtaR1Zv6zhlYWrc= ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCj7ndNxQowgcQnjshcLrqPEiiphnt+VTTvDP6mHBL9j1aNUkY4Ue1gvwnGLVlOhGeYrnZaMgRK6+PKCUXaDbC7qtbW8gIkhL7aGCsOr/C56SJMy/BCZfxd1nWzAOxSDPgVsmerOBYfNqltV9/hWCqBywINIR+5dIg6JTJ72pcEpEjcYgXkE2YEFXV1JHnsKgbLWNlhScqb2UmyRkQyytRLtL+38TGxkxCflmO+5Z8CSSNY7GidjMIZ7Q4zMjA2n1nGrlTDkzwDCsw+wqFPGQA179cnfGWOWRVruj16z6XyvxvjJwbz0wQZ75XK5tKSb7FNyeIEs4TT4jk+S4dhPeAUC5y+bDYirYgM4GC7uEnztnZyaVWQ7B381AK4Qdrwt51ZqExKbQpTUNn+EjqoTwvqNj4kqx5QUCI0ThS/YkOxJCXmPUWZbhjpCg56i+2aB6CmK2JGhn57K5mj0MNdBXA4/WnwH6XoPWJzK5Nyu2zB3nAZp+S5hpQs+p1vN1/wsjk=' >> ~/.ssh/known_hosts
+      - echo '|1|AHG3ZUIjIIHDzuqV3GkNETwVNxE=|p0mFfqj1NJICL+pSWW/bm4Y2SSE= ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEmKSENjQEezOmxkZMy7opKgwFB9nkt5YRrYMjNuG5N87uRgg6CLrbo5wAdT/y6v0mKV0U2w0WZ2YB/++Tpockg=' >> ~/.ssh/known_hosts
+      - echo '|1|JL45aG+Mv5PyDpDYl6BZMvDaHAA=|95H+D2as5aDedgA1jZeaXz+duBs= ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' >> ~/.ssh/known_hosts
+
+  script:
+    - git remote add github git@github.com:logsincostan/svdmap.git
+    - git push -u github HEAD:refs/heads/main

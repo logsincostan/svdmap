@@ -1,0 +1,13 @@
+{
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "GitLab.gitlab-workflow",
+        "charliermarsh.ruff"
+      ]
+    }
+  },
+  "image": "harbor.sit.fraunhofer.de/sse-public/python-devcontainer:latest",
+  "postCreateCommand": ".devcontainer/setup.sh"
+}

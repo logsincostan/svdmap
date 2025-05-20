@@ -1,0 +1,6 @@
+{
+  "git.ignoredRepositories": [
+    "/workspaces/svdmap/cache/svds/cmsis-svd-data",
+    "/workspaces/svdmap/cache/svds/keil"
+  ]
+}
