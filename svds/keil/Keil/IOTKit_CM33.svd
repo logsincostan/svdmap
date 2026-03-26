@@ -616,7 +616,7 @@
       <version>1.0</version>
       <description>UART 0 (Non-Secure)</description>
       <groupName>UART</groupName>
-      <baseAddress>0x40303000</baseAddress>
+      <baseAddress>0x40200000</baseAddress>
       <addressBlock>
         <offset>0</offset>
         <size>0x14</size>
@@ -882,7 +882,7 @@
     <peripheral derivedFrom="UART0">
       <name>UART1</name>
       <description>UART 1 (Non-Secure)</description>
-      <baseAddress>0x40304000</baseAddress>
+      <baseAddress>0x40201000</baseAddress>
       <interrupt>
         <name>UART1_RX</name>
         <description>UART 1 RX interrupt</description>
@@ -903,7 +903,7 @@
     <peripheral derivedFrom="UART0">
       <name>UART2</name>
       <description>UART 2 (Non-Secure)</description>
-      <baseAddress>40305000</baseAddress>
+      <baseAddress>40202000</baseAddress>
       <interrupt>
         <name>UART2_RX</name>
         <description>UART 2 RX interrupt</description>
@@ -924,7 +924,7 @@
     <peripheral derivedFrom="UART0">
       <name>UART3</name>
       <description>UART 3 (Non-Secure)</description>
-      <baseAddress>0x40306000</baseAddress>
+      <baseAddress>0x40203000</baseAddress>
       <interrupt>
         <name>UART3_RX</name>
         <description>UART 3 RX interrupt</description>
@@ -945,7 +945,7 @@
     <peripheral derivedFrom="UART0">
       <name>UART4</name>
       <description>UART 4 (Non-Secure)</description>
-      <baseAddress>0x40307000</baseAddress>
+      <baseAddress>0x40204000</baseAddress>
       <interrupt>
         <name>UART4_RX</name>
         <description>UART 4 RX interrupt</description>
@@ -960,27 +960,6 @@
         <name>UART4</name>
         <description>UART 4 combined interrupt</description>
         <value>46</value>
-      </interrupt>
-    </peripheral>
-    <!-- UART5 -->
-    <peripheral derivedFrom="UART0">
-      <name>UART5</name>
-      <description>UART 5 (Non-Secure)</description>
-      <baseAddress>0x40308000</baseAddress>
-      <interrupt>
-        <name>UART5_RX</name>
-        <description>UART 5 RX interrupt</description>
-        <value>124</value>
-      </interrupt>
-      <interrupt>
-        <name>UART5_TX</name>
-        <description>UART 5 TX interrupt</description>
-        <value>125</value>
-      </interrupt>
-      <interrupt>
-        <name>UART5</name>
-        <description>UART 5 combined interrupt</description>
-        <value>126</value>
       </interrupt>
     </peripheral>
     <!-- GPIO0 -->
@@ -1657,7 +1636,7 @@
       <version>1.0</version>
       <description>SPI 0 (Non-Secure)</description>
       <groupName>SPI</groupName>
-      <baseAddress>0x40209000</baseAddress>
+      <baseAddress>0x40205000</baseAddress>
       <addressBlock>
         <offset>0</offset>
         <size>64</size>
@@ -1666,7 +1645,7 @@
       <interrupt>
         <name>SPI0</name>
         <description>SPI 0 interrupt</description>
-        <value>52</value>
+        <value>51</value>
       </interrupt>
       <registers>
         <register>
@@ -1916,11 +1895,11 @@
       <name>SSP1</name>
       <description>SPI 1 (Non-Secure)</description>
       <groupName>SPI</groupName>
-      <baseAddress>0x4020A000</baseAddress>
+      <baseAddress>0x40206000</baseAddress>
       <interrupt>
         <name>SPI1</name>
         <description>SPI 1 interrupt</description>
-        <value>53</value>
+        <value>52</value>
       </interrupt>
     </peripheral>
     <!-- SPI2 -->
@@ -1928,11 +1907,35 @@
       <name>SSP2</name>
       <description>SPI 2 (Non-Secure)</description>
       <groupName>SPI</groupName>
-      <baseAddress>0x4020B000</baseAddress>
+      <baseAddress>0x40209000</baseAddress>
       <interrupt>
         <name>SPI2</name>
         <description>SPI 2 interrupt</description>
+        <value>53</value>
+      </interrupt>
+    </peripheral>
+    <!-- SPI3 -->
+    <peripheral derivedFrom="SSP0">
+      <name>SSP3</name>
+      <description>SPI 3 (Non-Secure)</description>
+      <groupName>SPI</groupName>
+      <baseAddress>0x4020A000</baseAddress>
+      <interrupt>
+        <name>SPI3</name>
+        <description>SPI 3 interrupt</description>
         <value>54</value>
+      </interrupt>
+    </peripheral>
+    <!-- SPI4 -->
+    <peripheral derivedFrom="SSP0">
+      <name>SSP4</name>
+      <description>SPI 4 (Non-Secure)</description>
+      <groupName>SPI</groupName>
+      <baseAddress>0x4020B000</baseAddress>
+      <interrupt>
+        <name>SPI4</name>
+        <description>SPI 4 interrupt</description>
+        <value>55</value>
       </interrupt>
     </peripheral>
     <!-- I2C0 -->
@@ -2025,13 +2028,6 @@
       <description>I2C 3 (Non-Secure)</description>
       <groupName>I2C</groupName>
       <baseAddress>0x4020D000</baseAddress>
-    </peripheral>
-    <!-- I2C4 -->
-    <peripheral derivedFrom="I2C0">
-      <name>I2C4</name>
-      <description>I2C 4 (Non-Secure)</description>
-      <groupName>I2C</groupName>
-      <baseAddress>0x4020E000</baseAddress>
     </peripheral>
     <!-- WATCHDOG -->
     <peripheral>
@@ -2149,179 +2145,158 @@
         </register>
       </registers>
     </peripheral>
-    <!-- I2S0 -->
+    <!-- SCC -->
     <peripheral>
-      <name>I2S0</name>
-      <version>1.0</version>
-      <description>simple audio I2S peripheral 0 (Non-Secure)</description>
-      <groupName>I2S</groupName>
-      <baseAddress>0x40301000</baseAddress>
+      <name>SCC</name>
+      <description>Serial Communication Controller</description>
+      <baseAddress>0x40300000</baseAddress>
       <addressBlock>
         <offset>0</offset>
-        <size>0x30C</size>
-        <usage>registers</usage>
-      </addressBlock>
-      <interrupt>
-        <name>I2S0</name>
-        <description>I2S0 interrupt</description>
-        <value>49</value>
-      </interrupt>
-      <registers>
-        <register>
-          <name>CONTROL</name>
-          <description>CONTROL Register</description>
-          <addressOffset>0x000</addressOffset>
-          <access>read-write</access>
-        </register>
-        <register>
-          <name>STATUS</name>
-          <description>STATUS Register</description>
-          <addressOffset>0x004</addressOffset>
-          <access>read-only</access>
-        </register>
-        <register>
-          <name>ERROR</name>
-          <description>Error Status Register</description>
-          <addressOffset>0x008</addressOffset>
-          <access>read-write</access>
-        </register>
-        <register>
-          <name>DIVIDE</name>
-          <description>Divide ratio Register</description>
-          <addressOffset>0x00C</addressOffset>
-          <access>read-write</access>
-        </register>
-        <register>
-          <name>TXBUF</name>
-          <description>Transmit Buffer</description>
-          <addressOffset>0x010</addressOffset>
-          <access>write-only</access>
-        </register>
-        <register>
-          <name>RXBUF</name>
-          <description>Receive Buffer</description>
-          <addressOffset>0x014</addressOffset>
-          <access>read-only</access>
-        </register>
-        <register>
-          <name>ITCR</name>
-          <description>Integration Test Control Register</description>
-          <addressOffset>0x300</addressOffset>
-          <access>read-write</access>
-        </register>
-        <register>
-          <name>ITIP1</name>
-          <description>Integration Test Input Register 1</description>
-          <addressOffset>0x304</addressOffset>
-          <access>read-write</access>
-        </register>
-        <register>
-          <name>ITOP1</name>
-          <description>Integration Test Output Register 1</description>
-          <addressOffset>0x308</addressOffset>
-          <access>read-write</access>
-        </register>
-      </registers>
-    </peripheral>
-    <!-- I2S1 -->
-    <peripheral derivedFrom="I2S0">
-      <name>I2S1</name>
-      <description>simple audio I2S peripheral 0 (Non-Secure)</description>
-      <groupName>I2S</groupName>
-      <baseAddress>0x40309000</baseAddress>
-      <interrupt>
-        <name>I2S1</name>
-        <description>I2S1 interrupt</description>
-        <value>55</value>
-      </interrupt>
-    </peripheral>
-    <!-- RTC -->
-    <peripheral>
-      <name>RTC</name>
-      <version>1.0</version>
-      <description>Real Time Clock (PL031)</description>
-      <baseAddress>0x4030B000</baseAddress>
-      <addressBlock>
-        <offset>0</offset>
-        <size>0x20</size>
-        <usage>registers</usage>
-      </addressBlock>
-      <!--interrupt>            <name>RTC</name>
-            <description>RTC interrupt</description>
-            <value>5</value>
-        </interrupt-->
-      <registers>
-        <register>
-          <name>DR</name>
-          <description>Data register</description>
-          <addressOffset>0x000</addressOffset>
-          <access>read-only</access>
-        </register>
-        <register>
-          <name>MR</name>
-          <description>Match register</description>
-          <addressOffset>0x004</addressOffset>
-          <access>read-write</access>
-        </register>
-        <register>
-          <name>LR</name>
-          <description>Load register</description>
-          <addressOffset>0x008</addressOffset>
-          <access>read-write</access>
-        </register>
-        <register>
-          <name>CR</name>
-          <description>Control register</description>
-          <addressOffset>0x00C</addressOffset>
-          <access>read-write</access>
-        </register>
-        <register>
-          <name>IMSC</name>
-          <description>Interrupt mask set and clear register</description>
-          <addressOffset>0x010</addressOffset>
-          <access>read-write</access>
-        </register>
-        <register>
-          <name>RIS</name>
-          <description>Raw interrupt status register</description>
-          <addressOffset>0x014</addressOffset>
-          <access>read-only</access>
-        </register>
-        <register>
-          <name>MIS</name>
-          <description>Masked interrupt status register</description>
-          <addressOffset>0x018</addressOffset>
-          <access>read-only</access>
-        </register>
-        <register>
-          <name>ICR</name>
-          <description>Interrupt clear register</description>
-          <addressOffset>0x01C</addressOffset>
-          <access>write-only</access>
-          <modifiedWriteValues>oneToClear</modifiedWriteValues>
-        </register>
-      </registers>
-    </peripheral>
-    <!-- FPGASYS -->
-    <peripheral>
-      <name>FPGASYS</name>
-      <description>FPGA System Control I/O</description>
-      <groupName>FPGASYS</groupName>
-      <baseAddress>0x40302000</baseAddress>
-      <addressBlock>
-        <offset>0</offset>
-        <size>0x50</size>
+        <size>0x1000</size>
         <usage>registers</usage>
       </addressBlock>
       <registers>
         <register>
-          <name>LED</name>
-          <description>LED Connections</description>
+          <name>CFG_REG0</name>
+          <description>Configuration register 0</description>
           <addressOffset>0x000</addressOffset>
           <access>read-write</access>
           <fields>
             <field>
-              <name>LED0</name>
+              <name>REMAP</name>
+              <description>REMAP Block RAM to ZBT</description>
+              <bitRange>[0:0]</bitRange>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>CFG_REG1</name>
+          <description>Configuration register 1</description>
+          <addressOffset>0x004</addressOffset>
+          <access>read-write</access>
+          <fields>
+            <field>
+              <name>MCC_LED7</name>
+              <description>MCC LED 7</description>
+              <bitRange>[7:7]</bitRange>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>Off</name>
+                  <description>LED is off</description>
+                  <value>0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>On</name>
+                  <description>LED is on</description>
+                  <value>1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>MCC_LED6</name>
+              <description>MCC LED 6</description>
+              <bitRange>[6:6]</bitRange>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>Off</name>
+                  <description>LED is off</description>
+                  <value>0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>On</name>
+                  <description>LED is on</description>
+                  <value>1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>MCC_LED5</name>
+              <description>MCC LED 5</description>
+              <bitRange>[5:5]</bitRange>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>Off</name>
+                  <description>LED is off</description>
+                  <value>0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>On</name>
+                  <description>LED is on</description>
+                  <value>1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>MCC_LED4</name>
+              <description>MCC LED 4</description>
+              <bitRange>[4:4]</bitRange>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>Off</name>
+                  <description>LED is off</description>
+                  <value>0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>On</name>
+                  <description>LED is on</description>
+                  <value>1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>MCC_LED3</name>
+              <description>MCC LED 3</description>
+              <bitRange>[3:3]</bitRange>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>Off</name>
+                  <description>LED is off</description>
+                  <value>0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>On</name>
+                  <description>LED is on</description>
+                  <value>1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>MCC_LED2</name>
+              <description>MCC LED 2</description>
+              <bitRange>[2:2]</bitRange>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>Off</name>
+                  <description>LED is off</description>
+                  <value>0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>On</name>
+                  <description>LED is on</description>
+                  <value>1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>MCC_LED1</name>
+              <description>MCC LED 1</description>
+              <bitRange>[1:1]</bitRange>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>Off</name>
+                  <description>LED is off</description>
+                  <value>0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>On</name>
+                  <description>LED is on</description>
+                  <value>1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>MCC_LED0</name>
+              <description>MCC LED 0</description>
               <bitRange>[0:0]</bitRange>
               <enumeratedValues>
                 <enumeratedValue>
@@ -2336,102 +2311,142 @@
                 </enumeratedValue>
               </enumeratedValues>
             </field>
-            <field derivedFrom="LED0">
-              <name>LED1</name>
-              <bitRange>[1:1]</bitRange>
-            </field>
-            <field derivedFrom="LED0">
-              <name>LED2</name>
-              <bitRange>[2:2]</bitRange>
-            </field>
-            <field derivedFrom="LED0">
-              <name>LED3</name>
-              <bitRange>[3:3]</bitRange>
-            </field>
-            <field derivedFrom="LED0">
-              <name>LED4</name>
-              <bitRange>[4:4]</bitRange>
-            </field>
-            <field derivedFrom="LED0">
-              <name>LED5</name>
-              <bitRange>[5:5]</bitRange>
-            </field>
-            <field derivedFrom="LED0">
-              <name>LED6</name>
-              <bitRange>[6:6]</bitRange>
-            </field>
-            <field derivedFrom="LED0">
-              <name>LED7</name>
-              <bitRange>[7:7]</bitRange>
-            </field>
           </fields>
         </register>
         <register>
-          <name>BUTTON</name>
-          <description>Button Connections</description>
+          <name>CFG_REG2</name>
+          <description>Configuration register 2</description>
           <addressOffset>0x008</addressOffset>
-          <access>read-write</access>
+          <access>read-only</access>
+        </register>
+        <register>
+          <name>CFG_REG3</name>
+          <description>Configuration register 3</description>
+          <addressOffset>0x00C</addressOffset>
+          <access>read-only</access>
           <fields>
             <field>
-              <name>BUTTON0</name>
-              <bitRange>[0:0]</bitRange>
+              <name>MCC_SWITCH7</name>
+              <description>MCC switch 7</description>
+              <bitRange>[7:7]</bitRange>
               <enumeratedValues>
                 <enumeratedValue>
                   <name>Off</name>
-                  <description>BUTTON is off</description>
+                  <description>Switch is off</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
                   <name>On</name>
-                  <description>BUTTON is on</description>
+                  <description>Switch is on</description>
                   <value>1</value>
                 </enumeratedValue>
               </enumeratedValues>
             </field>
-            <field derivedFrom="BUTTON0">
-              <name>BUTTON1</name>
-              <bitRange>[1:1]</bitRange>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>CLK1HZ</name>
-          <description>1Hz Up Counter</description>
-          <addressOffset>0x010</addressOffset>
-          <access>read-only</access>
-        </register>
-        <register>
-          <name>CLK100HZ</name>
-          <description>100Hz Up Counter</description>
-          <addressOffset>0x014</addressOffset>
-          <access>read-only</access>
-        </register>
-        <register>
-          <name>COUNTER</name>
-          <description>Cycle up counter</description>
-          <addressOffset>0x018</addressOffset>
-          <access>read-write</access>
-        </register>
-        <register>
-          <name>PRESCALER</name>
-          <description>Reload value for prescaler counter</description>
-          <addressOffset>0x01C</addressOffset>
-          <access>read-write</access>
-        </register>
-        <register>
-          <name>PSCNTR</name>
-          <description>Prescale Counter</description>
-          <addressOffset>0x020</addressOffset>
-          <access>read-write</access>
-        </register>
-        <register>
-          <name>SWITCHES</name>
-          <description>Switch Connections</description>
-          <addressOffset>0x028</addressOffset>
-          <access>read-write</access>
-          <fields>
             <field>
-              <name>SWITCH0</name>
+              <name>MCC_SWITCH6</name>
+              <description>MCC switch 6</description>
+              <bitRange>[6:6]</bitRange>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>Off</name>
+                  <description>Switch is off</description>
+                  <value>0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>On</name>
+                  <description>Switch is on</description>
+                  <value>1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>MCC_SWITCH5</name>
+              <description>MCC switch 5</description>
+              <bitRange>[5:5]</bitRange>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>Off</name>
+                  <description>Switch is off</description>
+                  <value>0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>On</name>
+                  <description>Switch is on</description>
+                  <value>1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>MCC_SWITCH4</name>
+              <description>MCC switch 4</description>
+              <bitRange>[4:4]</bitRange>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>Off</name>
+                  <description>Switch is off</description>
+                  <value>0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>On</name>
+                  <description>Switch is on</description>
+                  <value>1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>MCC_SWITCH3</name>
+              <description>MCC switch 3</description>
+              <bitRange>[3:3]</bitRange>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>Off</name>
+                  <description>Switch is off</description>
+                  <value>0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>On</name>
+                  <description>Switch is on</description>
+                  <value>1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>MCC_SWITCH2</name>
+              <description>MCC switch 2</description>
+              <bitRange>[2:2]</bitRange>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>Off</name>
+                  <description>Switch is off</description>
+                  <value>0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>On</name>
+                  <description>Switch is on</description>
+                  <value>1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>MCC_SWITCH1</name>
+              <description>MCC switch 1</description>
+              <bitRange>[1:1]</bitRange>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>Off</name>
+                  <description>Switch is off</description>
+                  <value>0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>On</name>
+                  <description>Switch is on</description>
+                  <value>1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>MCC_SWITCHE0</name>
+              <description>MCC switch 0</description>
               <bitRange>[0:0]</bitRange>
               <enumeratedValues>
                 <enumeratedValue>
@@ -2446,92 +2461,7 @@
                 </enumeratedValue>
               </enumeratedValues>
             </field>
-            <field derivedFrom="SWITCH0">
-              <name>SWITCH1</name>
-              <bitRange>[1:1]</bitRange>
-            </field>
-            <field derivedFrom="SWITCH0">
-              <name>SWITCH2</name>
-              <bitRange>[2:2]</bitRange>
-            </field>
-            <field derivedFrom="SWITCH0">
-              <name>SWITCH3</name>
-              <bitRange>[3:3]</bitRange>
-            </field>
-            <field derivedFrom="SWITCH0">
-              <name>SWITCH4</name>
-              <bitRange>[4:4]</bitRange>
-            </field>
-            <field derivedFrom="SWITCH0">
-              <name>SWITCH5</name>
-              <bitRange>[5:5]</bitRange>
-            </field>
-            <field derivedFrom="SWITCH0">
-              <name>SWITCH6</name>
-              <bitRange>[6:6]</bitRange>
-            </field>
-            <field derivedFrom="SWITCH0">
-              <name>SWITCH7</name>
-              <bitRange>[7:7]</bitRange>
-            </field>
           </fields>
-        </register>
-        <register>
-          <name>MISC</name>
-          <description>Misc. Control</description>
-          <addressOffset>0x04C</addressOffset>
-          <access>read-write</access>
-          <fields>
-            <field>
-              <name>SHIELD1_SPI_nCS</name>
-              <bitRange>[9:9]</bitRange>
-            </field>
-            <field>
-              <name>SHIELD0_SPI_nCS</name>
-              <bitRange>[8:8]</bitRange>
-            </field>
-            <field>
-              <name>ADC_SPI_nCS</name>
-              <bitRange>[7:7]</bitRange>
-            </field>
-          </fields>
-        </register>
-      </registers>
-    </peripheral>
-    <!-- FPGA SCC -->
-    <peripheral>
-      <name>SCC</name>
-      <description>FPGA Serial Communication Controller</description>
-      <baseAddress>0x40300000</baseAddress>
-      <addressBlock>
-        <offset>0</offset>
-        <size>0x1000</size>
-        <usage>registers</usage>
-      </addressBlock>
-      <registers>
-        <register>
-          <name>CFG_REG0</name>
-          <description>Configuration register 0</description>
-          <addressOffset>0x000</addressOffset>
-          <access>read-write</access>
-        </register>
-        <register>
-          <name>CFG_REG1</name>
-          <description>Configuration register 1</description>
-          <addressOffset>0x004</addressOffset>
-          <access>read-write</access>
-        </register>
-        <register>
-          <name>CFG_REG2</name>
-          <description>Configuration register 2</description>
-          <addressOffset>0x008</addressOffset>
-          <access>read-only</access>
-        </register>
-        <register>
-          <name>CFG_REG3</name>
-          <description>Configuration register 3</description>
-          <addressOffset>0x00C</addressOffset>
-          <access>read-only</access>
         </register>
         <register>
           <name>CFG_REG4</name>
@@ -2549,12 +2479,24 @@
         <register>
           <name>CFG_REG5</name>
           <addressOffset>0x014</addressOffset>
-          <access>read</access>
+          <access>read-write</access>
           <fields>
             <field>
-              <name>ACLK</name>
-              <description>System Clock</description>
-              <bitRange>[31:0]</bitRange>
+              <name>DEBUG</name>
+              <description>Debug connection</description>
+              <bitRange>[5:5]</bitRange>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>SWD</name>
+                  <description>Serial Wire Debug</description>
+                  <value>0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>JTAG</name>
+                  <description>JTAG</description>
+                  <value>1</value>
+                </enumeratedValue>
+              </enumeratedValues>
             </field>
           </fields>
         </register>
@@ -2738,11 +2680,85 @@
         </register>
       </registers>
     </peripheral>
-    <!-- CLCD -->
+    <!-- I2S -->
     <peripheral>
-      <name>CLCD</name>
-      <description>Color LCD</description>
-      <baseAddress>0x4030A000</baseAddress>
+      <name>I2S</name>
+      <version>1.0</version>
+      <description>simple audio I2S peripheral (Non-Secure)</description>
+      <baseAddress>0x40301000</baseAddress>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0x30C</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <interrupt>
+        <name>I2S</name>
+        <description>I2S interrupt</description>
+        <value>49</value>
+      </interrupt>
+      <registers>
+        <register>
+          <name>CONTROL</name>
+          <description>CONTROL Register</description>
+          <addressOffset>0x000</addressOffset>
+          <access>read-write</access>
+        </register>
+        <register>
+          <name>STATUS</name>
+          <description>STATUS Register</description>
+          <addressOffset>0x004</addressOffset>
+          <access>read-only</access>
+        </register>
+        <register>
+          <name>ERROR</name>
+          <description>Error Status Register</description>
+          <addressOffset>0x008</addressOffset>
+          <access>read-write</access>
+        </register>
+        <register>
+          <name>DIVIDE</name>
+          <description>Divide ratio Register</description>
+          <addressOffset>0x00C</addressOffset>
+          <access>read-write</access>
+        </register>
+        <register>
+          <name>TXBUF</name>
+          <description>Transmit Buffer</description>
+          <addressOffset>0x010</addressOffset>
+          <access>write-only</access>
+        </register>
+        <register>
+          <name>RXBUF</name>
+          <description>Receive Buffer</description>
+          <addressOffset>0x014</addressOffset>
+          <access>read-only</access>
+        </register>
+        <register>
+          <name>ITCR</name>
+          <description>Integration Test Control Register</description>
+          <addressOffset>0x300</addressOffset>
+          <access>read-write</access>
+        </register>
+        <register>
+          <name>ITIP1</name>
+          <description>Integration Test Input Register 1</description>
+          <addressOffset>0x304</addressOffset>
+          <access>read-write</access>
+        </register>
+        <register>
+          <name>ITOP1</name>
+          <description>Integration Test Output Register 1</description>
+          <addressOffset>0x308</addressOffset>
+          <access>read-write</access>
+        </register>
+      </registers>
+    </peripheral>
+    <!-- FPGASYS -->
+    <peripheral>
+      <name>FPGASYS</name>
+      <description>FPGA System Control I/O</description>
+      <groupName>FPGASYS</groupName>
+      <baseAddress>0x40302000</baseAddress>
       <addressBlock>
         <offset>0</offset>
         <size>0x50</size>
@@ -2750,39 +2766,113 @@
       </addressBlock>
       <registers>
         <register>
-          <name>COM</name>
-          <description>COM register</description>
+          <name>LED</name>
+          <description>LED Connections</description>
           <addressOffset>0x000</addressOffset>
           <access>read-write</access>
+          <fields>
+            <field>
+              <name>LED0</name>
+              <bitRange>[0:0]</bitRange>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>Off</name>
+                  <description>LED is off</description>
+                  <value>0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>On</name>
+                  <description>LED is on</description>
+                  <value>1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>LED1</name>
+              <bitRange>[1:1]</bitRange>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>Off</name>
+                  <description>LED is off</description>
+                  <value>0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>On</name>
+                  <description>LED is on</description>
+                  <value>1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+          </fields>
         </register>
         <register>
-          <name>DAT</name>
-          <description>Data register</description>
-          <addressOffset>0x004</addressOffset>
-          <access>read-write</access>
-        </register>
-        <register>
-          <name>RD</name>
-          <description>RD register</description>
+          <name>BUTTON</name>
+          <description>Button Connections</description>
           <addressOffset>0x008</addressOffset>
           <access>read-write</access>
+          <fields>
+            <field>
+              <name>BUTTON0</name>
+              <bitRange>[0:0]</bitRange>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>Off</name>
+                  <description>BUTTON is off</description>
+                  <value>0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>On</name>
+                  <description>BUTTON is on</description>
+                  <value>1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>BUTTON1</name>
+              <bitRange>[1:1]</bitRange>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>Off</name>
+                  <description>BUTTON is off</description>
+                  <value>0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>On</name>
+                  <description>BUTTON is on</description>
+                  <value>1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+          </fields>
         </register>
         <register>
-          <name>RAW</name>
-          <description>RAW register</description>
-          <addressOffset>0x00C</addressOffset>
-          <access>read-write</access>
-        </register>
-        <register>
-          <name>MASK</name>
-          <description>MASK register</description>
+          <name>CLK1HZ</name>
+          <description>1Hz Up Counter</description>
           <addressOffset>0x010</addressOffset>
+          <access>read-only</access>
+        </register>
+        <register>
+          <name>CLK100HZ</name>
+          <description>100Hz Up Counter</description>
+          <addressOffset>0x014</addressOffset>
+          <access>read-only</access>
+        </register>
+        <register>
+          <name>COUNTER</name>
+          <description>Cycle up counter</description>
+          <addressOffset>0x018</addressOffset>
           <access>read-write</access>
         </register>
         <register>
-          <name>STAT</name>
-          <description>Status register</description>
-          <addressOffset>0x014</addressOffset>
+          <name>PRESCALER</name>
+          <description>Reload value for prescaler counter</description>
+          <addressOffset>0x01C</addressOffset>
+          <access>read-write</access>
+        </register>
+        <register>
+          <name>PSCNTR</name>
+          <description>Prescale Counter</description>
+          <addressOffset>0x020</addressOffset>
           <access>read-write</access>
         </register>
         <register>
@@ -2791,6 +2881,18 @@
           <addressOffset>0x04C</addressOffset>
           <access>read-write</access>
           <fields>
+            <field>
+              <name>SHIELD1_SPI_nCS</name>
+              <bitRange>[9:9]</bitRange>
+            </field>
+            <field>
+              <name>SHIELD0_SPI_nCS</name>
+              <bitRange>[8:8]</bitRange>
+            </field>
+            <field>
+              <name>ADC_SPI_nCS</name>
+              <bitRange>[7:7]</bitRange>
+            </field>
             <field>
               <name>CLCD_BL_CTRL</name>
               <bitRange>[6:6]</bitRange>
@@ -2808,6 +2910,10 @@
               <bitRange>[3:3]</bitRange>
             </field>
             <field>
+              <name>SPI_nSS</name>
+              <bitRange>[1:1]</bitRange>
+            </field>
+            <field>
               <name>CLCD_CS</name>
               <bitRange>[0:0]</bitRange>
             </field>
@@ -2815,13 +2921,13 @@
         </register>
       </registers>
     </peripheral>
-    <!-- MPC SRAM0 -->
+    <!-- MPC SSRAM1 -->
     <!-- ARM CoreLink SSE-200 Subsystem Technical Reference Manual r0p0 -->
     <peripheral>
-      <name>MPC_SRAM0</name>
+      <name>MPC_SSRAM1</name>
       <description>Memory Protection Controller SSRAM1</description>
       <groupName>MPC</groupName>
-      <baseAddress>0x50083000</baseAddress>
+      <baseAddress>0x58007000</baseAddress>
       <addressBlock>
         <offset>0</offset>
         <size>0x38</size>
@@ -2896,31 +3002,17 @@
         </register>
       </registers>
     </peripheral>
-    <!-- MPC SRAM1 -->
-    <peripheral derivedFrom="MPC_SRAM0">
-      <name>MPC_SRAM1</name>
-      <description>Memory Protection Controller SRAM1</description>
+    <!-- MPC SSRAM2 -->
+    <peripheral derivedFrom="MPC_SSRAM1">
+      <name>MPC_SSRAM2</name>
+      <description>Memory Protection Controller SSRAM2</description>
       <groupName>MPC</groupName>
-      <baseAddress>0x50084000</baseAddress>
+      <baseAddress>0x58008000</baseAddress>
     </peripheral>
-    <!-- MPC SRAM2 -->
-    <peripheral derivedFrom="MPC_SRAM0">
-      <name>MPC_SRAM2</name>
-      <description>Memory Protection Controller SRAM2</description>
-      <groupName>MPC</groupName>
-      <baseAddress>0x50085000</baseAddress>
-    </peripheral>
-    <!-- MPC SRAM3 -->
-    <peripheral derivedFrom="MPC_SRAM0">
-      <name>MPC_SRAM3</name>
-      <description>Memory Protection Controller SRAM3</description>
-      <groupName>MPC</groupName>
-      <baseAddress>0x50086000</baseAddress>
-    </peripheral>
-    <!-- MPC SSRAM -->
-    <peripheral derivedFrom="MPC_SRAM0">
-      <name>MPC_SSRAM</name>
-      <description>Memory Protection Controller SSRAM</description>
+    <!-- MPC SSRAM3 -->
+    <peripheral derivedFrom="MPC_SSRAM1">
+      <name>MPC_SSRAM3</name>
+      <description>Memory Protection Controller SSRAM3</description>
       <groupName>MPC</groupName>
       <baseAddress>0x58009000</baseAddress>
     </peripheral>
@@ -3140,6 +3232,47 @@
         </register>
       </registers>
     </peripheral>
+    <!-- Debug -->
+    <peripheral>
+      <name>DEBUG</name>
+      <description>Debug</description>
+      <baseAddress>0x50007000</baseAddress>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0x1000</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <registers>
+        <register>
+          <name>CTRL</name>
+          <addressOffset>0xFFC</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <fields>
+            <field>
+              <name>SPNIDEN</name>
+              <description>Secure Non Invasive Debug</description>
+              <bitRange>[3:3]</bitRange>
+            </field>
+            <field>
+              <name>SPIDEN</name>
+              <description>Secure Debug Enable</description>
+              <bitRange>[2:2]</bitRange>
+            </field>
+            <field>
+              <name>NIDEN</name>
+              <description>Non-intrusive debug enable</description>
+              <bitRange>[1:1]</bitRange>
+            </field>
+            <field>
+              <name>DBGEN</name>
+              <description>Debug enable (must be 1 to debug)</description>
+              <bitRange>[0:0]</bitRange>
+            </field>
+          </fields>
+        </register>
+      </registers>
+    </peripheral>
     <!-- TIMER0 (Secure) -->
     <peripheral derivedFrom="TIMER0">
       <name>TIMER0_Secure</name>
@@ -3166,41 +3299,35 @@
       <name>UART0_Secure</name>
       <description>UART 0 (Secure)</description>
       <groupName>UART (Secure)</groupName>
-      <baseAddress>0x50303000</baseAddress>
+      <baseAddress>0x50200000</baseAddress>
     </peripheral>
     <!-- UART1 (Secure) -->
     <peripheral derivedFrom="UART0">
       <name>UART1_Secure</name>
       <description>UART 1 (Secure)</description>
       <groupName>UART (Secure)</groupName>
-      <baseAddress>0x50304000</baseAddress>
+      <baseAddress>0x50201000</baseAddress>
     </peripheral>
     <!-- UART2 (Secure) -->
     <peripheral derivedFrom="UART0">
       <name>UART2_Secure</name>
       <description>UART 2 (Secure)</description>
       <groupName>UART (Secure)</groupName>
-      <baseAddress>0x50305000</baseAddress>
+      <baseAddress>0x50202000</baseAddress>
     </peripheral>
     <!-- UART3 (Secure) -->
     <peripheral derivedFrom="UART0">
       <name>UART3_Secure</name>
       <description>UART 3 (Secure)</description>
       <groupName>UART (Secure)</groupName>
-      <baseAddress>0x50306000</baseAddress>
+      <baseAddress>0x50203000</baseAddress>
     </peripheral>
     <!-- UART4 (Secure) -->
     <peripheral derivedFrom="UART0">
       <name>UART4_Secure</name>
       <description>UART 4 (Secure)</description>
       <groupName>UART (Secure)</groupName>
-      <baseAddress>0x50307000</baseAddress>
-    </peripheral>
-    <!-- UART5 (Secure) -->
-    <peripheral derivedFrom="UART0">
-      <name>UART5_Secure</name>
-      <description>UART 5 (Secure)</description>
-      <baseAddress>0x50308000</baseAddress>
+      <baseAddress>0x50204000</baseAddress>
     </peripheral>
     <!-- GPIO0 (Secure) -->
     <peripheral derivedFrom="GPIO0">
@@ -3271,19 +3398,33 @@
       <name>SSP0_Secure</name>
       <description>SPI 0 (Secure)</description>
       <groupName>SPI (Secure)</groupName>
-      <baseAddress>0x50209000</baseAddress>
+      <baseAddress>0x50205000</baseAddress>
     </peripheral>
     <!-- SPI1 (Secure) -->
     <peripheral derivedFrom="SSP0">
       <name>SSP1_Secure</name>
       <description>SPI 1 (Secure)</description>
       <groupName>SPI (Secure)</groupName>
-      <baseAddress>0x5020A000</baseAddress>
+      <baseAddress>0x50206000</baseAddress>
     </peripheral>
     <!-- SPI2 (Secure) -->
     <peripheral derivedFrom="SSP0">
       <name>SSP2_Secure</name>
       <description>SPI 2 (Secure)</description>
+      <groupName>SPI (Secure)</groupName>
+      <baseAddress>0x50209000</baseAddress>
+    </peripheral>
+    <!-- SPI3 (Secure) -->
+    <peripheral derivedFrom="SSP0">
+      <name>SSP3_Secure</name>
+      <description>SPI 3 (Secure)</description>
+      <groupName>SPI (Secure)</groupName>
+      <baseAddress>0x5020A000</baseAddress>
+    </peripheral>
+    <!-- SPI4 (Secure) -->
+    <peripheral derivedFrom="SSP0">
+      <name>SSP4_Secure</name>
+      <description>SPI 4 (Secure)</description>
       <groupName>SPI (Secure)</groupName>
       <baseAddress>0x5020B000</baseAddress>
     </peripheral>
@@ -3315,32 +3456,18 @@
       <groupName>I2C (Secure)</groupName>
       <baseAddress>0x5020D000</baseAddress>
     </peripheral>
-    <!-- I2C4 (Secure) -->
-    <peripheral derivedFrom="I2C0">
-      <name>I2C4_Secure</name>
-      <description>I2C 4 (Secure)</description>
-      <groupName>I2C (Secure)</groupName>
-      <baseAddress>0x5020E000</baseAddress>
+    <!-- SCC (Secure) -->
+    <peripheral derivedFrom="SCC">
+      <name>SCC_Secure</name>
+      <description>Serial Communication Controller I/O (Secure)</description>
+      <groupName>SCC (Secure)</groupName>
+      <baseAddress>0x50300000</baseAddress>
     </peripheral>
-    <!-- I2S0 (Secure) -->
-    <peripheral derivedFrom="I2S0">
-      <name>I2S0_Secure</name>
-      <description>simple audio I2S peripheral 0 (Secure)</description>
-      <groupName>I2S (Secure)</groupName>
+    <!-- I2S (Secure) -->
+    <peripheral derivedFrom="I2S">
+      <name>I2S_Secure</name>
+      <description>simple audio I2S peripheral (Secure)</description>
       <baseAddress>0x50301000</baseAddress>
-    </peripheral>
-    <!-- I2S1 (Secure) -->
-    <peripheral derivedFrom="I2S0">
-      <name>I2S1_Secure</name>
-      <description>simple audio I2S peripheral 1 (Secure)</description>
-      <groupName>I2S (Secure)</groupName>
-      <baseAddress>0x50309000</baseAddress>
-    </peripheral>
-    <!-- RTC (Secure) -->
-    <peripheral derivedFrom="RTC">
-      <name>RTC_Secure</name>
-      <description>Real Time Clock (PL031) (Secure)</description>
-      <baseAddress>0x5030B000</baseAddress>
     </peripheral>
     <!-- FPGA System Control I/O (Secure) -->
     <peripheral derivedFrom="FPGASYS">
@@ -3348,19 +3475,6 @@
       <description>FPGA System Control I/O (Secure)</description>
       <groupName>FPGASYS (Secure)</groupName>
       <baseAddress>0x50302000</baseAddress>
-    </peripheral>
-    <!-- FPGA SCC (Secure) -->
-    <peripheral derivedFrom="SCC">
-      <name>SCC_Secure</name>
-      <description>FPGA Serial Communication Controller I/O (Secure)</description>
-      <groupName>SCC (Secure)</groupName>
-      <baseAddress>0x50300000</baseAddress>
-    </peripheral>
-    <!-- CLCD (Secure) -->
-    <peripheral derivedFrom="CLCD">
-      <name>CLCD_Secure</name>
-      <description>Color LCD (Secure)</description>
-      <baseAddress>0x5030A000</baseAddress>
     </peripheral>
   </peripherals>
 </device>
