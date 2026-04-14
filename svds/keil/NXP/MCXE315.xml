@@ -5,7 +5,7 @@
   <version>1.0</version>
   <description>MCXE315MLF,MCXE315MPA</description>
   <licenseText>
-Copyright 2016-2025 NXP
+Copyright 2016-2026 NXP
 
 NXP Confidential and Proprietary. This software is owned or controlled
 by NXP and may only be used strictly in accordance with the applicable
@@ -31594,6 +31594,21 @@ or otherwise use the software.
                   <value>0x9</value>
                 </enumeratedValue>
                 <enumeratedValue>
+                  <name>lu_in_10</name>
+                  <description>LU_IN0 to LU_IN11</description>
+                  <value>0xA</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>lu_in_11</name>
+                  <description>LU_IN0 to LU_IN11</description>
+                  <value>0xB</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>lu_in_12</name>
+                  <description>LU_IN0 to LU_IN11</description>
+                  <value>0xC</value>
+                </enumeratedValue>
+                <enumeratedValue>
                   <name>lu_out_13</name>
                   <description>LU_OUT0 to LU_OUT11</description>
                   <value>0xD</value>
@@ -32463,6 +32478,36 @@ or otherwise use the software.
                   <name>input_number_9</name>
                   <description>Input number</description>
                   <value>0x9</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>input_number_58</name>
+                  <description>Input number</description>
+                  <value>0x3A</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>input_number_59</name>
+                  <description>Input number</description>
+                  <value>0x3B</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>input_number_60</name>
+                  <description>Input number</description>
+                  <value>0x3C</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>input_number_61</name>
+                  <description>Input number</description>
+                  <value>0x3D</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>input_number_62</name>
+                  <description>Input number</description>
+                  <value>0x3E</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>input_number_63</name>
+                  <description>Input number</description>
+                  <value>0x3F</value>
                 </enumeratedValue>
               </enumeratedValues>
             </field>
@@ -311044,6 +311089,41 @@ or otherwise use the software.
                   <description>1 to 63 cycles</description>
                   <value>0x9</value>
                 </enumeratedValue>
+                <enumeratedValue>
+                  <name>MOD_1_63_10</name>
+                  <description>1 to 63 cycles</description>
+                  <value>0xA</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>MOD_1_63_58</name>
+                  <description>1 to 63 cycles</description>
+                  <value>0x3A</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>MOD_1_63_59</name>
+                  <description>1 to 63 cycles</description>
+                  <value>0x3B</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>MOD_1_63_60</name>
+                  <description>1 to 63 cycles</description>
+                  <value>0x3C</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>MOD_1_63_61</name>
+                  <description>1 to 63 cycles</description>
+                  <value>0x3D</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>MOD_1_63_62</name>
+                  <description>1 to 63 cycles</description>
+                  <value>0x3E</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>MOD_1_63_63</name>
+                  <description>1 to 63 cycles</description>
+                  <value>0x3F</value>
+                </enumeratedValue>
               </enumeratedValues>
             </field>
           </fields>
@@ -322715,6 +322795,10 @@ or otherwise use the software.
         <value>40</value>
       </interrupt>
       <interrupt>
+        <name>Reserved57</name>
+        <value>41</value>
+      </interrupt>
+      <interrupt>
         <name>SWT0</name>
         <value>42</value>
       </interrupt>
@@ -322837,6 +322921,30 @@ or otherwise use the software.
       <interrupt>
         <name>Reserved92</name>
         <value>76</value>
+      </interrupt>
+      <interrupt>
+        <name>Reserved93</name>
+        <value>77</value>
+      </interrupt>
+      <interrupt>
+        <name>Reserved94</name>
+        <value>78</value>
+      </interrupt>
+      <interrupt>
+        <name>Reserved95</name>
+        <value>79</value>
+      </interrupt>
+      <interrupt>
+        <name>Reserved96</name>
+        <value>80</value>
+      </interrupt>
+      <interrupt>
+        <name>Reserved97</name>
+        <value>81</value>
+      </interrupt>
+      <interrupt>
+        <name>Reserved98</name>
+        <value>82</value>
       </interrupt>
       <interrupt>
         <name>WKPU</name>
@@ -323137,6 +323245,10 @@ or otherwise use the software.
       <interrupt>
         <name>Reserved188</name>
         <value>172</value>
+      </interrupt>
+      <interrupt>
+        <name>Reserved189</name>
+        <value>173</value>
       </interrupt>
       <interrupt>
         <name>Reserved190</name>

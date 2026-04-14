@@ -5,7 +5,7 @@
   <version>1.0</version>
   <description>MCXE31BMPB</description>
   <licenseText>
-Copyright 2016-2025 NXP
+Copyright 2016-2026 NXP
 
 NXP Confidential and Proprietary. This software is owned or controlled
 by NXP and may only be used strictly in accordance with the applicable
@@ -32163,6 +32163,21 @@ or otherwise use the software.
                   <value>0x9</value>
                 </enumeratedValue>
                 <enumeratedValue>
+                  <name>lu_in_10</name>
+                  <description>LU_IN0 to LU_IN11</description>
+                  <value>0xA</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>lu_in_11</name>
+                  <description>LU_IN0 to LU_IN11</description>
+                  <value>0xB</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>lu_in_12</name>
+                  <description>LU_IN0 to LU_IN11</description>
+                  <value>0xC</value>
+                </enumeratedValue>
+                <enumeratedValue>
                   <name>lu_out_13</name>
                   <description>LU_OUT0 to LU_OUT11</description>
                   <value>0xD</value>
@@ -33025,6 +33040,36 @@ or otherwise use the software.
                   <name>input_number_9</name>
                   <description>Input number</description>
                   <value>0x9</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>input_number_58</name>
+                  <description>Input number</description>
+                  <value>0x3A</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>input_number_59</name>
+                  <description>Input number</description>
+                  <value>0x3B</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>input_number_60</name>
+                  <description>Input number</description>
+                  <value>0x3C</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>input_number_61</name>
+                  <description>Input number</description>
+                  <value>0x3D</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>input_number_62</name>
+                  <description>Input number</description>
+                  <value>0x3E</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>input_number_63</name>
+                  <description>Input number</description>
+                  <value>0x3F</value>
                 </enumeratedValue>
               </enumeratedValues>
             </field>
@@ -49331,6 +49376,36 @@ or otherwise use the software.
                   <name>input_number_9</name>
                   <description>Input number</description>
                   <value>0x9</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>input_number_58</name>
+                  <description>Input number</description>
+                  <value>0x3A</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>input_number_59</name>
+                  <description>Input number</description>
+                  <value>0x3B</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>input_number_60</name>
+                  <description>Input number</description>
+                  <value>0x3C</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>input_number_61</name>
+                  <description>Input number</description>
+                  <value>0x3D</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>input_number_62</name>
+                  <description>Input number</description>
+                  <value>0x3E</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>input_number_63</name>
+                  <description>Input number</description>
+                  <value>0x3F</value>
                 </enumeratedValue>
               </enumeratedValues>
             </field>
@@ -476230,6 +476305,41 @@ or otherwise use the software.
                   <description>1 to 63 cycles</description>
                   <value>0x9</value>
                 </enumeratedValue>
+                <enumeratedValue>
+                  <name>MOD_1_63_10</name>
+                  <description>1 to 63 cycles</description>
+                  <value>0xA</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>MOD_1_63_58</name>
+                  <description>1 to 63 cycles</description>
+                  <value>0x3A</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>MOD_1_63_59</name>
+                  <description>1 to 63 cycles</description>
+                  <value>0x3B</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>MOD_1_63_60</name>
+                  <description>1 to 63 cycles</description>
+                  <value>0x3C</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>MOD_1_63_61</name>
+                  <description>1 to 63 cycles</description>
+                  <value>0x3D</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>MOD_1_63_62</name>
+                  <description>1 to 63 cycles</description>
+                  <value>0x3E</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>MOD_1_63_63</name>
+                  <description>1 to 63 cycles</description>
+                  <value>0x3F</value>
+                </enumeratedValue>
               </enumeratedValues>
             </field>
           </fields>
@@ -503629,7 +503739,7 @@ or otherwise use the software.
           <description>MTL Rx Parser Indirect Access Data</description>
           <addressOffset>0xCB4</addressOffset>
           <size>32</size>
-          <access>read-write</access>
+          <access>read-only</access>
           <resetValue>0</resetValue>
           <resetMask>0xFFFFFFFF</resetMask>
           <fields>
@@ -503638,7 +503748,7 @@ or otherwise use the software.
               <description>FRP Instruction Table Write/Read Data</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-              <access>read-write</access>
+              <access>read-only</access>
             </field>
           </fields>
         </register>
@@ -510015,6 +510125,14 @@ or otherwise use the software.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
             </field>
             <field>
+              <name>AAEF</name>
+              <description>AHB abort error flag</description>
+              <bitOffset>15</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+            <field>
               <name>RBDF</name>
               <description>RX buffer drain flag</description>
               <bitOffset>16</bitOffset>
@@ -510175,6 +510293,25 @@ or otherwise use the software.
                 <enumeratedValue>
                   <name>id1</name>
                   <description>AITEF interrupt is generated.</description>
+                  <value>0x1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>AAIE</name>
+              <description>AHB abort error interrupt enable</description>
+              <bitOffset>15</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>id0</name>
+                  <description>No AAEF interrupt is generated</description>
+                  <value>0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>id1</name>
+                  <description>AAEF interrupt is generated</description>
                   <value>0x1</value>
                 </enumeratedValue>
               </enumeratedValues>
@@ -510350,6 +510487,20 @@ or otherwise use the software.
                   <value>0x1</value>
                 </enumeratedValue>
               </enumeratedValues>
+            </field>
+            <field>
+              <name>ABRT_CLR</name>
+              <description>Flash memory Abort/AHB buffer clear</description>
+              <bitOffset>16</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>PREFETCH_DIS</name>
+              <description>Prefetch disable</description>
+              <bitOffset>17</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
             </field>
           </fields>
         </register>
@@ -515397,6 +515548,10 @@ or otherwise use the software.
       <interrupt>
         <name>STM1</name>
         <value>40</value>
+      </interrupt>
+      <interrupt>
+        <name>Reserved57</name>
+        <value>41</value>
       </interrupt>
       <interrupt>
         <name>SWT0</name>

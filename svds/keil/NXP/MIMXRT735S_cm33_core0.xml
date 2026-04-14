@@ -52945,119 +52945,6 @@ SPDX-License-Identifier: BSD-3-Clause
           </fields>
         </register>
         <register>
-          <name>PKC_MCDATA</name>
-          <description>MC pattern data interface</description>
-          <addressOffset>0x50</addressOffset>
-          <size>32</size>
-          <access>read-write</access>
-          <resetValue>0</resetValue>
-          <resetMask>0xFFFFFFFF</resetMask>
-          <fields>
-            <field>
-              <name>MCDATA</name>
-              <description>Microcode read/write data</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>32</bitWidth>
-              <access>read-write</access>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>PKC_VERSION</name>
-          <description>PKC version register</description>
-          <addressOffset>0x60</addressOffset>
-          <size>32</size>
-          <access>read-only</access>
-          <resetValue>0xBE</resetValue>
-          <resetMask>0xFFFFFFFF</resetMask>
-          <fields>
-            <field>
-              <name>MULSIZE</name>
-              <description>Native multiplier size and operand granularity</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>2</bitWidth>
-              <access>read-only</access>
-              <enumeratedValues>
-                <enumeratedValue>
-                  <name>bit64</name>
-                  <description>64-bit multiplier</description>
-                  <value>0x2</value>
-                </enumeratedValue>
-              </enumeratedValues>
-            </field>
-            <field>
-              <name>MCAVAIL</name>
-              <description>MC feature (layer1 calculation) is available</description>
-              <bitOffset>2</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-only</access>
-            </field>
-            <field>
-              <name>UPAVAIL</name>
-              <description>UP feature (layer2 calculation) is available</description>
-              <bitOffset>3</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-only</access>
-            </field>
-            <field>
-              <name>UPCACHEAVAIL</name>
-              <description>UP cache is available</description>
-              <bitOffset>4</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-only</access>
-            </field>
-            <field>
-              <name>GF2AVAIL</name>
-              <description>GF2 calculation modes are available</description>
-              <bitOffset>5</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-only</access>
-            </field>
-            <field>
-              <name>PARAMNUM</name>
-              <description>Number of parameter sets for real calculation</description>
-              <bitOffset>6</bitOffset>
-              <bitWidth>2</bitWidth>
-              <access>read-only</access>
-            </field>
-            <field>
-              <name>SBX0AVAIL</name>
-              <description>SBX0 operation is available</description>
-              <bitOffset>8</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-only</access>
-            </field>
-            <field>
-              <name>SBX1AVAIL</name>
-              <description>SBX1 operation is available</description>
-              <bitOffset>9</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-only</access>
-            </field>
-            <field>
-              <name>SBX2AVAIL</name>
-              <description>SBX2 operation is available</description>
-              <bitOffset>10</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-only</access>
-            </field>
-            <field>
-              <name>SBX3AVAIL</name>
-              <description>SBX3 operation is available</description>
-              <bitOffset>11</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-only</access>
-            </field>
-            <field>
-              <name>MCRECONF_SIZE</name>
-              <description>Size of reconfigurable MC table in bytes.</description>
-              <bitOffset>12</bitOffset>
-              <bitWidth>8</bitWidth>
-              <access>read-only</access>
-            </field>
-          </fields>
-        </register>
-        <register>
           <name>PKC_SOFT_RST</name>
           <description>Software reset</description>
           <addressOffset>0xFB0</addressOffset>
@@ -53265,45 +53152,6 @@ SPDX-License-Identifier: BSD-3-Clause
               <bitOffset>0</bitOffset>
               <bitWidth>1</bitWidth>
               <access>write-only</access>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>PKC_MODULE_ID</name>
-          <description>Module ID</description>
-          <addressOffset>0xFFC</addressOffset>
-          <size>32</size>
-          <access>read-only</access>
-          <resetValue>0xE1031280</resetValue>
-          <resetMask>0xFFFFFFFF</resetMask>
-          <fields>
-            <field>
-              <name>SIZE</name>
-              <description>Address space of the IP</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>8</bitWidth>
-              <access>read-only</access>
-            </field>
-            <field>
-              <name>MINOR_REV</name>
-              <description>Minor revision</description>
-              <bitOffset>8</bitOffset>
-              <bitWidth>4</bitWidth>
-              <access>read-only</access>
-            </field>
-            <field>
-              <name>MAJOR_REV</name>
-              <description>Major revision</description>
-              <bitOffset>12</bitOffset>
-              <bitWidth>4</bitWidth>
-              <access>read-only</access>
-            </field>
-            <field>
-              <name>ID</name>
-              <description>Module ID</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>16</bitWidth>
-              <access>read-only</access>
             </field>
           </fields>
         </register>
@@ -195979,7 +195827,7 @@ SPDX-License-Identifier: BSD-3-Clause
               <enumeratedValues>
                 <enumeratedValue>
                   <name>DISABLES</name>
-                  <description>Bypasses IPED logic and writes unencrypted or undecrypted data</description>
+                  <description>Bypasses IPED logic and writes data without encryption or decryption</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
