@@ -14,6 +14,7 @@ class Address:
     bits: int
 
     def __init__(self, byte_offset: int, bit_offset: int) -> None:
+        """Create an address from byte and bit offsets."""
         self.bits = byte_offset * 8 + bit_offset
 
     @property
@@ -224,6 +225,7 @@ class MemoryMap(ExtendedSerializable):
     written_values: list[Value]
 
     def __init__(self) -> None:
+        """Initialize empty memory map."""
         self.read_values = []
         self.written_values = []
 

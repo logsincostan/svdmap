@@ -53,6 +53,7 @@ else:
             return self._needs_gil
 
         def __init__(self) -> None:
+            """Initialize lazy-loaded module references."""
             self._svdmap = None
             self._needs_gil = None
             self._deps_installed = False
@@ -118,6 +119,7 @@ class Runner:
     git_setup_done: bool
 
     def __init__(self, stage: Stage, push_url: str, ci_commit_ref_name: str) -> None:
+        """Initialize CI runner configuration and git setup state."""
         self.stage = stage
         self.push_url = push_url
         self.ci_commit_ref_name = ci_commit_ref_name
