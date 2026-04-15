@@ -13,7 +13,6 @@ packages = "svdmap"
 select = ["ALL"]
 ignore = [
   "D203","D212","COM812", # default
-  "PERF203", # try-except in loops
   "TID252", # no relative imports
   "E501", # line too long
 ]
