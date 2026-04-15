@@ -260,10 +260,6 @@ pypi:
       python -m build --wheel
       python -m twine upload dist/*
 
-  rules:
-    - changes:
-      - pyproject.toml
-
 github:
   stage: publish
 
