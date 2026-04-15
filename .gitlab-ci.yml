@@ -280,4 +280,5 @@ github:
 
   script:
     - git remote add github git@github.com:logsincostan/svdmap.git
+    - git lfs push --all github
     - git push -u github HEAD:refs/heads/main
