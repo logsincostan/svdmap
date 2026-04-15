@@ -27,7 +27,12 @@ def _run() -> None:
         nargs=2,
         default=(0, 1),
         metavar=("N", "M"),
-        help="Process the N-th part of M total parts. This is useful for parallelizing the ingestion across multiple machines. For example, if you have 4 machines, you can run ingest with --part 0 4, --part 1 4, --part 2 4, and --part 3 4 on each machine to divide the work into 4 parts.",
+        help=(
+            "Process the N-th part of M total parts. This is useful for "
+            "parallelizing ingestion across multiple machines. For example, "
+            "with 4 machines run ingest with --part 0 4, --part 1 4, "
+            "--part 2 4, and --part 3 4 to divide the work into 4 parts."
+        ),
     )
     parser_ingest.set_defaults(func=ingest)
 

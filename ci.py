@@ -1,4 +1,4 @@
-"""Script run by CI to do everything. This way we just have to run one command in CI and it will do all the steps."""
+"""Script run by CI to execute all pipeline steps through one command."""
 
 import subprocess
 import sys
@@ -169,7 +169,8 @@ class Runner:
             )
             run_command("git", "push", "origin", f"HEAD:{self.ci_commit_ref_name}")
             log.info(
-                "Changes committed and pushed. Failing pipeline to prevent double execution."
+                "Changes committed and pushed. "
+                "Failing pipeline to prevent double execution."
             )
             sys.exit(1)
 

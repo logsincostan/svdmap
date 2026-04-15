@@ -55,7 +55,9 @@ class TestActions(TestCase):
                     expected_shadow_data["name"] = "REDACTED"
 
                 assert shadow_data == expected_shadow_data, (
-                    f"Mismatch in {shadow} vs {expected_shadow}. Generated file written to {TEST_OUTPUT_FILE} for debugging."
+                    f"Mismatch in {shadow} vs {expected_shadow}. "
+                    "Generated file written to "
+                    f"{TEST_OUTPUT_FILE} for debugging."
                 )
                 TEST_OUTPUT_FILE.unlink()
 
