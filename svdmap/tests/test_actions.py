@@ -69,7 +69,7 @@ class TestActions(TestCase):
             for svd_file in sample(
                 [p for p in SVD_PATH.rglob("*") if p.is_file()], k=SAMPLE_SIZE
             ):
-                dest = sample_dir / svd_file.relative_to(SVD_PATH.parent)
+                dest = sample_dir / svd_file.relative_to(SVD_PATH)
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 svd_file.copy(dest)
 
